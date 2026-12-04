@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fav Shelf — Local-First Visual Bookmark Library</title>
+  <meta name="description" content="A calm, 100% local-first visual bookmark library for Chrome & Edge. Sync X, GitHub Stars, YouTube, Reddit, and any web page. Export to Obsidian. Zero cookie uploads.">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFbElEQVR42u2YzWtcZRTG3z9h/oQLSWo/rN62SW1MjDfJwkk/TGrbJG0TuWDxY5FVwc+FI3XlQikoKoKDqAiCDuhGEHea1NWtunNzu9CVyCyFbo7PCSm0NC3NnXtnzrl5HvhBaHvf98xzfplMGgLDMAzDMAzDMAzDVJ9Dz87GICGbxHVfdgRS0AE5ELIt+VZH2lVUh8XrC8m42MJod6m/xa/OtkAXCCkF7bJlfvHx6kxyaHUmB0IqIdeOLS6+AdpASF/QrhtWlh+BjEvpO9p5NOjlx6DLZQwM7X4wv0LGK1j+CgZYwSBkkOgO4n4vP+LyzUkQ9Wn50w2QsXRr6E6mG/0QoA2EmKRd9fITlmye6v6f4NGL0zkQYpq8quW3WK4bWlUI0GWxbuiWvfyUpbojLVGAJANCXJGVs/wLSQSEuCQqQ4CURbolLUOADot0S6dnAR65kORAiEvyMgRgkY7pbfnnkxgIcU3cgwBPJkCIaxIKQAEoAAWokQDNtUV544O35f2vPzGBzqIz1U+AZQiwjEMM8dn3X8nNm/+ZRGez1pfusLAAB/EwECt889N3Zpd/C53RUmcH6yJA+taa+eXfQmetiQBTEGBKLODhu//Od4EpK9RDgI3ffnUjgM5aDwGWIMASDjGAOwGM9KY7pAAUgAJQAApAAXaah5eeSIBYwJsAVnrTHRYXYBECLOIQA7gTwEhvukMKQAEoAAWgABRgxwKcgwDncIgB3AlgpDfdYU0EuOZIgGt1EWASAkyKBfwJMGmF4gIcwMNALLDuSACd1UpvBygABSguwFkIcBaHGMCdAEZ60x1SAApAAShAIQEmIMCEWMCfABNWoAAUoKgAZyDAGRxigPXrjgTArFZ60x0WFmA/HgZiAW8CWOltPwWgABSAAlAAClBEgGceT4BYwJ0ARnrTHVIACkABKAAFoAA7zT48DMQC3gSw0tu+ngQ4DQFO4xADuBPASG+6QwpAAYoKMA4BxsUC/gQYtwIFoAAUgAIUEmABAizgEAO4E8BIb7pDCkABimUvHgZiAW8CWOltb28CHIMAx8QC69c3HAmwIVZ60x3WQ4DMkQBZXQSYhwDzOMQA7gQw0pvukAJsw42/c1l9/cVN9GsKsIsEuPrlR3edr39GAWougJ4xc2nhnnfo35V1DwUwJMC/3X/klfdaD3yX/lt9ZtcL8NDTjyVALPBLQQE+7Xwuo+dnd3yfPqPPFrlTZ7XSm+5wVwrw+59/yMprL/R8r56hZ1EAJwLoW/fVLz4s/X4980F/LFCAAQnww88/yvSl+cpm0LP1DgowAO738/jGX7m8dOVy32bRu/TO+33uqIcApyDAKRxigOnn5rcv+1t8yFue7fs8eqfevd1MOquV3nSHtRBAefndN+/4kDe/dnHgM+kMt39I1BktddajAEchwFGxxMqrz8uVj98Ra3PpTDqbtbl0h4UF2IOHgRDXUAAKUFSAkxDgJA4hnqEAFIACUIBiAozFQIhr4tBL9pzAIcQtodfgkJxFuiXvWYCRE2MdIMQlnTIESFmkW9IyBIhYpFuiUEZGjo9lQIgrslBWRo6PpkCIK9JQZnBgl6W6oRvKDg5tsVg3tEIVwcE5yzVPHqrKyNxoMjw3KsQuuqNQZXBJm0WbpR2qDi5pgIxlm0N30gj9yPDckQh0gRAT6C6i0M/gwpgSmFl+HAaR4SYkaGKAJgYhg0C7H8zyb5MgAhmX0Xe08yhYCAZpgDaX0je060awFgyVDDWP5EBIJeTacbCeoebhFugCIaWgXbaCtww9dTgFGRBSCO0uDd6DFxFtydABORd7T/KtjrSrKNQ5eIExSMgmcWAYhmEYhmEYhmGY6vM/ndT3iT1aRK8AAAAASUVORK5CYII=">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fcfcfb;
+      --surface: #ffffff;
+      --surface-subtle: #f5f6f8;
+      --ink: #111827;
+      --ink-soft: #4b5563;
+      --muted: #64748b;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --accent: #111827;
+      --accent-ink: #ffffff;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --tag-bg: #eff6ff;
+      --tag-ink: #1d4ed8;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.045), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #171a20;
+      --surface-subtle: #13161c;
+      --ink: #f3f4f6;
+      --ink-soft: #c5cbd6;
+      --muted: #9da6b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --accent: #eef0f4;
+      --accent-ink: #0f1115;
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.12);
+      --ok-border: rgba(74, 222, 128, 0.28);
+      --tag-bg: rgba(96, 165, 250, 0.14);
+      --tag-ink: #93c5fd;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f1115;
+        --surface: #171a20;
+        --surface-subtle: #13161c;
+        --ink: #f3f4f6;
+        --ink-soft: #c5cbd6;
+        --muted: #9da6b8;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.18);
+        --accent: #eef0f4;
+        --accent-ink: #0f1115;
+        --ok: #4ade80;
+        --ok-bg: rgba(74, 222, 128, 0.12);
+        --ok-border: rgba(74, 222, 128, 0.28);
+        --tag-bg: rgba(96, 165, 250, 0.14);
+        --tag-ink: #93c5fd;
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+      font-size: 16px;
+      letter-spacing: -0.015em;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      color: var(--ink-soft);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .nav-link:hover { color: var(--ink); background: var(--surface-subtle); }
+
+    .pill-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .pill-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 760px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0 auto 32px;
+      max-width: 640px;
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+    }
+    .btn-primary:hover { filter: brightness(0.92); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 550;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); }
+
+    .platform-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .platform-chip {
+      font-size: 13px;
+      color: var(--ink-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 32px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    /* Privacy Guarantee Banner */
+    .trust-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .trust-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .trust-list li {
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .trust-list strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+      font-size: 14.5px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--border);
+      padding: 30px 0 42px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: var(--ink); }
+
+    [data-lang-block] { display: none; }
+    html[data-lang="en"] [data-lang-block="en"] { display: block; }
+    html[data-lang="zh"] [data-lang-block="zh"] { display: block; }
+    html[data-lang="en"] [data-lang-inline="en"] { display: inline; }
+    html[data-lang="zh"] [data-lang-inline="zh"] { display: inline; }
+    [data-lang-inline] { display: none; }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-panel { grid-template-columns: 1fr; padding: 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 52px 0 36px; }
+      .grid { grid-template-columns: 1fr; }
+      .nav-link.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFbElEQVR42u2YzWtcZRTG3z9h/oQLSWo/rN62SW1MjDfJwkk/TGrbJG0TuWDxY5FVwc+FI3XlQikoKoKDqAiCDuhGEHea1NWtunNzu9CVyCyFbo7PCSm0NC3NnXtnzrl5HvhBaHvf98xzfplMGgLDMAzDMAzDMAzDVJ9Dz87GICGbxHVfdgRS0AE5ELIt+VZH2lVUh8XrC8m42MJod6m/xa/OtkAXCCkF7bJlfvHx6kxyaHUmB0IqIdeOLS6+AdpASF/QrhtWlh+BjEvpO9p5NOjlx6DLZQwM7X4wv0LGK1j+CgZYwSBkkOgO4n4vP+LyzUkQ9Wn50w2QsXRr6E6mG/0QoA2EmKRd9fITlmye6v6f4NGL0zkQYpq8quW3WK4bWlUI0GWxbuiWvfyUpbojLVGAJANCXJGVs/wLSQSEuCQqQ4CURbolLUOADot0S6dnAR65kORAiEvyMgRgkY7pbfnnkxgIcU3cgwBPJkCIaxIKQAEoAAWokQDNtUV544O35f2vPzGBzqIz1U+AZQiwjEMM8dn3X8nNm/+ZRGez1pfusLAAB/EwECt889N3Zpd/C53RUmcH6yJA+taa+eXfQmetiQBTEGBKLODhu//Od4EpK9RDgI3ffnUjgM5aDwGWIMASDjGAOwGM9KY7pAAUgAJQAApAAXaah5eeSIBYwJsAVnrTHRYXYBECLOIQA7gTwEhvukMKQAEoAAWgABRgxwKcgwDncIgB3AlgpDfdYU0EuOZIgGt1EWASAkyKBfwJMGmF4gIcwMNALLDuSACd1UpvBygABSguwFkIcBaHGMCdAEZ60x1SAApAAShAIQEmIMCEWMCfABNWoAAUoKgAZyDAGRxigPXrjgTArFZ60x0WFmA/HgZiAW8CWOltPwWgABSAAlAAClBEgGceT4BYwJ0ARnrTHVIACkABKAAFoAA7zT48DMQC3gSw0tu+ngQ4DQFO4xADuBPASG+6QwpAAYoKMA4BxsUC/gQYtwIFoAAUgAIUEmABAizgEAO4E8BIb7pDCkABimUvHgZiAW8CWOltb28CHIMAx8QC69c3HAmwIVZ60x3WQ4DMkQBZXQSYhwDzOMQA7gQw0pvukAJsw42/c1l9/cVN9GsKsIsEuPrlR3edr39GAWougJ4xc2nhnnfo35V1DwUwJMC/3X/klfdaD3yX/lt9ZtcL8NDTjyVALPBLQQE+7Xwuo+dnd3yfPqPPFrlTZ7XSm+5wVwrw+59/yMprL/R8r56hZ1EAJwLoW/fVLz4s/X4980F/LFCAAQnww88/yvSl+cpm0LP1DgowAO738/jGX7m8dOVy32bRu/TO+33uqIcApyDAKRxigOnn5rcv+1t8yFue7fs8eqfevd1MOquV3nSHtRBAefndN+/4kDe/dnHgM+kMt39I1BktddajAEchwFGxxMqrz8uVj98Ra3PpTDqbtbl0h4UF2IOHgRDXUAAKUFSAkxDgJA4hnqEAFIACUIBiAozFQIhr4tBL9pzAIcQtodfgkJxFuiXvWYCRE2MdIMQlnTIESFmkW9IyBIhYpFuiUEZGjo9lQIgrslBWRo6PpkCIK9JQZnBgl6W6oRvKDg5tsVg3tEIVwcE5yzVPHqrKyNxoMjw3KsQuuqNQZXBJm0WbpR2qDi5pgIxlm0N30gj9yPDckQh0gRAT6C6i0M/gwpgSmFl+HAaR4SYkaGKAJgYhg0C7H8zyb5MgAhmX0Xe08yhYCAZpgDaX0je060awFgyVDDWP5EBIJeTacbCeoebhFugCIaWgXbaCtww9dTgFGRBSCO0uDd6DFxFtydABORd7T/KtjrSrKNQ5eIExSMgmcWAYhmEYhmEYhmGY6vM/ndT3iT1aRK8AAAAASUVORK5CYII=" alt="Fav Shelf icon" width="28" height="28">
+        <span>Fav Shelf</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link hide-sm" href="#features">
+          <span data-lang-inline="en">Features</span>
+          <span data-lang-inline="zh">核心功能</span>
+        </a>
+        <a class="nav-link hide-sm" href="#privacy">
+          <span data-lang-inline="en">Privacy</span>
+          <span data-lang-inline="zh">隐私承诺</span>
+        </a>
+        <a class="nav-link" href="privacy.html">
+          <span data-lang-inline="en">Privacy Policy</span>
+          <span data-lang-inline="zh">隐私政策</span>
+        </a>
+        <button class="pill-btn" id="langToggle" type="button" aria-label="Switch language">中文</button>
+        <button class="pill-btn" id="themeToggle" type="button" aria-label="Toggle theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ENGLISH -->
+    <div data-lang-block="en">
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> 100% Local-First &middot; Zero Cookie Uploads</div>
+        <h1>One calm visual library for everything you save.</h1>
+        <p class="subtitle">
+          Collect, search, read, and organize your X bookmarks, GitHub Stars, YouTube playlists, Reddit saves, and any web page directly inside Chrome &amp; Edge. Sync cleanly to Obsidian or keep everything offline on your own device.
+        </p>
+        <div class="cta-row">
+          <!-- Replace # with your Chrome Web Store URL once approved -->
+          <a class="btn-primary" href="#chrome-store" id="storeLinkEn">Chrome Web Store (Coming Soon)</a>
+          <a class="btn-secondary" href="privacy.html">Read Privacy Policy</a>
+        </div>
+        <div class="platform-strip" aria-label="Supported platforms">
+          <span class="platform-chip">X (Twitter) Bookmarks</span>
+          <span class="platform-chip">GitHub Stars &amp; READMEs</span>
+          <span class="platform-chip">YouTube &amp; Subtitles</span>
+          <span class="platform-chip">Reddit Saved</span>
+          <span class="platform-chip">Universal Web Clipper</span>
+          <span class="platform-chip">Obsidian Vault Sync</span>
+          <span class="platform-chip">Bilibili / Xiaohongshu / Douyin (Optional)</span>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="section-head">
+          <div class="section-kicker">Why Fav Shelf</div>
+          <h2>Built for thousands of real bookmarks, not toy demos.</h2>
+          <p class="section-desc">
+            Designed around fast local indexing, keyboard-first reading, and complete data ownership.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Multi-Platform Visual Shelf</h3>
+            <p>Unify X posts, GitHub repositories, YouTube videos, Reddit threads, and clipped articles in one responsive visual library with customizable cover styles, folders, and tags.</p>
+          </article>
+          <article class="card">
+            <h3>Built for 10,000+ Saves</h3>
+            <p>Powered by a local IndexedDB engine with instant multi-keyword search (<code>@author</code>, <code>#tag</code>, <code>platform:</code>, <code>is:unread</code>), Saved Views, and cross-platform duplicate merge.</p>
+          </article>
+          <article class="card">
+            <h3>Survives Deleted Posts</h3>
+            <p>Read-only upstream sync never modifies your accounts. When an original tweet or post gets deleted or unsaved upstream, Fav Shelf keeps your archived local copy safe.</p>
+          </article>
+          <article class="card">
+            <h3>Obsidian &amp; Local Ownership</h3>
+            <p>One-click sync to any local folder or Obsidian Vault as clean Markdown with YAML frontmatter and cached covers, plus lossless JSON backup export and import.</p>
+          </article>
+          <article class="card">
+            <h3>Reader, Notes &amp; Split-View Video</h3>
+            <p>Read GitHub READMEs, YouTube/Bilibili subtitles, and clipped articles without distractions. Jot notes on any save, or open videos alongside a Chrome Side Panel companion.</p>
+          </article>
+          <article class="card">
+            <h3>Optional AI (Off by Default)</h3>
+            <p>Stay 100% AI-free, or connect your own API key (OpenAI-compatible, Gemini) or offline local Ollama for Ask AI research with clickable citations, streaming translation, and safe batch organization.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="privacy">
+        <div class="trust-panel">
+          <div>
+            <div class="section-kicker">Privacy Architecture</div>
+            <h2>Your browser is the database. Nothing goes to us.</h2>
+            <p class="section-desc">
+              Most bookmark managers ask you to create a cloud account and upload your cookies or saved history to their servers. Fav Shelf runs completely inside your own browser.
+            </p>
+            <div style="margin-top: 20px;">
+              <a class="btn-secondary" href="privacy.html">Full Privacy Policy &rarr;</a>
+            </div>
+          </div>
+          <ul class="trust-list">
+            <li>
+              <strong>Zero Developer Backend</strong>
+              We do not collect, store, track, or sell your bookmarks, browsing history, or account credentials.
+            </li>
+            <li>
+              <strong>Zero Cookie Exfiltration</strong>
+              Platform sessions remain strictly inside Chrome's native request stack to fetch your own saves directly from each platform.
+            </li>
+            <li>
+              <strong>Least-Privilege Permissions</strong>
+              No <code>&lt;all_urls&gt;</code> permission. Web clipping uses on-demand <code>activeTab</code>; YouTube, Reddit, and AI providers are strictly opt-in.
+            </li>
+            <li>
+              <strong>BYOK &amp; Offline Ollama</strong>
+              AI features are off by default. When enabled, requests go directly from your browser to the provider or local Ollama endpoint you choose.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- CHINESE -->
+    <div data-lang-block="zh">
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> 100% 本地优先 &middot; 凭证不出浏览器</div>
+        <h1>把散落各平台的收藏，收进一座安静的本地书架。</h1>
+        <p class="subtitle">
+          在 Chrome 与 Edge 中一站式同步、搜索、阅读并整理你的 X（推特）、GitHub Stars、YouTube、Reddit、任意网页，以及可选的 B 站、小红书与抖音收藏。一键同步至 Obsidian，数据完全握在自己手里。
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#chrome-store" id="storeLinkZh">Chrome 应用商店（即将上架）</a>
+          <a class="btn-secondary" href="privacy.html">查看隐私政策</a>
+        </div>
+        <div class="platform-strip" aria-label="支持平台">
+          <span class="platform-chip">X（推特）书签</span>
+          <span class="platform-chip">GitHub Stars &amp; README</span>
+          <span class="platform-chip">YouTube 与字幕</span>
+          <span class="platform-chip">Reddit 收藏</span>
+          <span class="platform-chip">通用网页剪藏</span>
+          <span class="platform-chip">B 站 / 小红书 / 抖音</span>
+          <span class="platform-chip">Obsidian 本地同步</span>
+        </div>
+      </section>
+
+      <section id="features-zh">
+        <div class="section-head">
+          <div class="section-kicker">核心特性</div>
+          <h2>为上万条真实收藏打造，快、稳、不丢帖。</h2>
+          <p class="section-desc">
+            本地数据库极速检索、键盘优先的沉浸阅读，外加随时可带走的 Markdown 与 JSON 备份。
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>跨平台视觉书架</h3>
+            <p>将 X 推文、GitHub 仓库、YouTube/B 站视频、Reddit 帖子、小红书/抖音及网页剪藏统一呈现，支持多套封面风格、文件夹拖拽与标签体系。</p>
+          </article>
+          <article class="card">
+            <h3>万级收藏毫秒检索</h3>
+            <p>内置本地 IndexedDB 存储引擎，支持多关键词、<code>@作者</code>、<code>#标签</code>、<code>platform:</code>、已读/未归档筛选、已存视图与跨平台去重合并。</p>
+          </article>
+          <article class="card">
+            <h3>原帖消失也能留档</h3>
+            <p>严格只读同步，绝不改动你在原平台的任何数据；即便原帖被删除或取消收藏，本地依然完整保留“原帖已消失”归档副本。</p>
+          </article>
+          <article class="card">
+            <h3>Obsidian 与数据自主权</h3>
+            <p>通过本地文件系统权限一键同步为带 YAML 元数据的 Markdown 笔记与封面资源，支持多卷 JSON 无损备份与合并导入。</p>
+          </article>
+          <article class="card">
+            <h3>沉浸阅读器与侧边栏伴看</h3>
+            <p>内置 GitHub README 渲染器、YouTube/B 站字幕阅读与随手备注；观看视频时可通过 Chrome 侧边栏分屏记笔记与切换队列。</p>
+          </article>
+          <article class="card">
+            <h3>可选 AI 套件（默认关闭）</h3>
+            <p>不开启时完全隐形；开启后支持自带 API Key（OpenAI 兼容、Gemini 等）或本地离线 Ollama，提供带引用来源的 Ask AI 问答、流式双语翻译与安全批量整理。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="privacy-zh">
+        <div class="trust-panel">
+          <div>
+            <div class="section-kicker">隐私架构</div>
+            <h2>你的浏览器就是数据库，我们不收你的任何数据。</h2>
+            <p class="section-desc">
+              无需注册账号，不上传 Cookie，不建云端监控。你的所有收藏、备注、标签和缓存都只存在你自己的设备里。
+            </p>
+            <div style="margin-top: 20px;">
+              <a class="btn-secondary" href="privacy.html">阅读完整隐私政策 &rarr;</a>
+            </div>
+          </div>
+          <ul class="trust-list">
+            <li>
+              <strong>零开发者服务器采集</strong>
+              我们不收集、不存储、不追踪、不出售你的任何收藏内容、浏览记录或账号凭据。
+            </li>
+            <li>
+              <strong>Cookie 绝不离境</strong>
+              平台登录态仅在浏览器本地直连对应官网时使用，绝不写入存储、日志或发往任何第三方。
+            </li>
+            <li>
+              <strong>最小权限原则</strong>
+              绝不申请 <code>&lt;all_urls&gt;</code> 全网权限；网页剪藏仅在点击时读取当前标签页，YouTube、Reddit 与 AI 接口均按需授权。
+            </li>
+            <li>
+              <strong>自带 Key 与本地 Ollama</strong>
+              AI 功能默认关闭；开启后请求直接从你的浏览器发往你自选的模型接口或本机 Ollama，不经由开发者中转。
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        Copyright &copy; 2026 xiaohu. All rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">
+          <span data-lang-inline="en">Privacy Policy</span>
+          <span data-lang-inline="zh">隐私政策</span>
+        </a>
+        <a href="mailto:firlefynalica@gmail.com">firlefynalica@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const langToggle = document.getElementById('langToggle');
+      const themeToggle = document.getElementById('themeToggle');
+
+      function safeGet(key) {
+        try { return window.localStorage.getItem(key); } catch { return null; }
+      }
+      function safeSet(key, value) {
+        try { window.localStorage.setItem(key, value); } catch {}
+      }
+
+      function resolveInitialLang() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const q = params.get('lang');
+          if (q === 'zh' || q === 'en') return q;
+        } catch {}
+        const saved = safeGet('favShelfSiteLang');
+        if (saved === 'zh' || saved === 'en') return saved;
+        return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+      }
+
+      function applyLang(lang) {
+        root.dataset.lang = lang;
+        root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        langToggle.textContent = lang === 'zh' ? 'EN' : '中文';
+        document.title = lang === 'zh'
+          ? 'Fav Shelf 收藏书架 — 本地优先的跨平台视觉书架'
+          : 'Fav Shelf — Local-First Visual Bookmark Library';
+        safeSet('favShelfSiteLang', lang);
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'dark' || theme === 'light') {
+          root.dataset.theme = theme;
+          safeSet('favShelfSiteTheme', theme);
+        }
+        const prefersDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const isDark = root.dataset.theme === 'dark' || (!root.dataset.theme && prefersDark);
+        themeToggle.textContent = isDark ? 'Light' : 'Dark';
+      }
+
+      const savedTheme = safeGet('favShelfSiteTheme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        root.dataset.theme = savedTheme;
+      }
+      applyTheme();
+      applyLang(resolveInitialLang());
+
+      langToggle.addEventListener('click', () => {
+        applyLang(root.dataset.lang === 'zh' ? 'en' : 'zh');
+      });
+
+      themeToggle.addEventListener('click', () => {
+        const prefersDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const isDark = root.dataset.theme === 'dark' || (!root.dataset.theme && prefersDark);
+        applyTheme(isDark ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>
