@@ -231,6 +231,366 @@
     }
     .btn-secondary:hover { border-color: var(--border-strong); }
 
+    .btn-china {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--ok-border);
+    }
+    .btn-china:hover { filter: brightness(0.96); }
+
+    .btn-soon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface-subtle);
+      color: var(--ink-soft);
+      font-weight: 550;
+      font-size: 14.5px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      border: 1px dashed var(--border-strong);
+      cursor: default;
+      user-select: none;
+    }
+
+    /* Install section */
+    .install-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .install-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .install-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .install-badge.is-ok {
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+    }
+
+    .install-badge.is-tag {
+      color: var(--tag-ink);
+      background: var(--tag-bg);
+      border: 1px solid color-mix(in srgb, var(--tag-ink) 22%, transparent);
+    }
+
+    .install-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+
+    .install-card > p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    .install-points {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .install-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .install-points .check-dot {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .install-cta-box {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .install-hint {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .offline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .offline-file {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .offline-file strong {
+      font-size: 14px;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .step-item {
+      padding: 14px 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .step-num {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .step-desc code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 550;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--bg); }
+    .copy-btn.is-copied {
+      color: var(--ok);
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    /* Lightweight inline step diagrams (light & dark adaptive) */
+    .step-mock {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .mock-folder {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .mock-folder-root {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .mock-file-chip {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+
+    .mock-file-chip.is-key {
+      color: var(--ok);
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      font-weight: 600;
+    }
+
+    .mock-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mock-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .mock-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: var(--ok);
+    }
+
+    .mock-switch {
+      width: 30px;
+      height: 17px;
+      border-radius: 999px;
+      background: var(--ok);
+      position: relative;
+      display: inline-block;
+    }
+
+    .mock-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .mock-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--tag-bg);
+      color: var(--tag-ink);
+      border: 1px solid color-mix(in srgb, var(--tag-ink) 30%, transparent);
+      font-weight: 600;
+    }
+
+    .mock-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-soft);
+    }
+
+    .install-faq {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    .install-faq strong {
+      color: var(--ink);
+    }
+
     .platform-strip {
       display: flex;
       flex-wrap: wrap;
@@ -380,6 +740,7 @@
 
     @media (max-width: 860px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .install-grid { grid-template-columns: 1fr; }
       .trust-panel { grid-template-columns: 1fr; padding: 24px; }
     }
 
@@ -398,11 +759,15 @@
         <span>Fav Shelf</span>
       </a>
       <div class="nav-actions">
-        <a class="nav-link hide-sm" href="#features">
+        <a class="nav-link hide-sm" href="#install" id="navInstall">
+          <span data-lang-inline="en">Install</span>
+          <span data-lang-inline="zh">免翻墙安装</span>
+        </a>
+        <a class="nav-link hide-sm" href="#features" id="navFeatures">
           <span data-lang-inline="en">Features</span>
           <span data-lang-inline="zh">核心功能</span>
         </a>
-        <a class="nav-link hide-sm" href="#privacy">
+        <a class="nav-link hide-sm" href="#privacy" id="navPrivacy">
           <span data-lang-inline="en">Privacy</span>
           <span data-lang-inline="zh">隐私承诺</span>
         </a>
@@ -427,6 +792,7 @@
         </p>
         <div class="cta-row">
           <a class="btn-primary" href="https://chromewebstore.google.com/detail/ifgiobpmdaijddjmhpdffhkhcncpjmia" id="storeLinkEn" target="_blank" rel="noopener noreferrer">Install on Chrome Web Store</a>
+          <a class="btn-secondary" href="#install">Edge &amp; Offline Install</a>
           <a class="btn-secondary" href="privacy.html">Read Privacy Policy</a>
         </div>
         <div class="platform-strip" aria-label="Supported platforms">
@@ -437,6 +803,91 @@
           <span class="platform-chip">Universal Web Clipper</span>
           <span class="platform-chip">Obsidian Vault Sync</span>
           <span class="platform-chip">Bilibili / Xiaohongshu / Douyin (Optional)</span>
+        </div>
+      </section>
+
+      <section id="install">
+        <div class="section-head">
+          <div class="section-kicker">Install Options</div>
+          <h2>Install on Chrome, Edge, or load offline in 30 seconds.</h2>
+          <p class="section-desc">
+            No Chrome Web Store access on your network? Use Microsoft Edge Add-ons for direct automatic updates, or load the signed-off offline ZIP package in any Chromium browser.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <article class="install-card">
+            <span class="install-badge is-ok">Recommended &middot; Direct Access &middot; Auto-Update</span>
+            <h3>Microsoft Edge Add-ons</h3>
+            <p>
+              Works out of the box without a VPN in mainland China and receives silent updates automatically. Pre-installed on Windows and available free on macOS.
+            </p>
+            <ul class="install-points">
+              <li><span class="check-dot" aria-hidden="true">&#10003;</span><span>One-click official store install with no VPN required</span></li>
+              <li><span class="check-dot" aria-hidden="true">&#10003;</span><span>Automatic background updates whenever new versions ship</span></li>
+              <li><span class="check-dot" aria-hidden="true">&#10003;</span><span>100% identical Manifest V3 build and Side Panel experience</span></li>
+            </ul>
+            <div class="install-cta-box">
+              <!-- TODO: Replace with <a class="btn-primary" id="edgeStoreLinkEn" href="https://microsoftedge.microsoft.com/addons/detail/..." target="_blank" rel="noopener noreferrer">Install on Microsoft Edge Add-ons</a> once approved -->
+              <span class="btn-soon" id="edgeStoreLinkEn" aria-disabled="true">Edge Add-ons Review in Progress</span>
+              <p class="install-hint">Direct link will appear here right after Microsoft review completes. In the meantime, use the 3-step offline ZIP on the right.</p>
+            </div>
+          </article>
+
+          <article class="install-card">
+            <span class="install-badge is-tag">Chrome &amp; Chromium Offline Package</span>
+            <h3>Offline ZIP Package (3-Step Setup)</h3>
+            <div class="offline-bar">
+              <div class="offline-file">
+                <strong>fav-shelf-v1.0.0.zip</strong>
+                <span>~915 KB &middot; Access code: <code>b0nm</code> &middot; Chrome / Edge / Arc / Brave</span>
+              </div>
+              <a class="btn-primary" id="offlineZipLinkEn" href="https://wwbfo.lanzouq.com/iBlza4jfnsoj" target="_blank" rel="noopener noreferrer">Download ZIP</a>
+            </div>
+
+            <ol class="step-list">
+              <li class="step-item">
+                <div class="step-head"><span class="step-num">1</span>Download &amp; unzip to a permanent folder</div>
+                <p class="step-desc">Extract <code>fav-shelf-v1.0.0.zip</code> into a folder you will keep (for example inside Documents) so <code>manifest.json</code> is directly inside it.</p>
+                <div class="step-mock" aria-hidden="true">
+                  <div class="mock-folder">
+                    <span class="mock-folder-root">fav-shelf-v1.0.0/</span>
+                    <span class="mock-file-chip is-key">manifest.json</span>
+                    <span class="mock-file-chip">shelf/</span>
+                    <span class="mock-file-chip">icons/</span>
+                  </div>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-head"><span class="step-num">2</span>Open Extensions &amp; enable Developer mode</div>
+                <div class="copy-row">
+                  <p class="step-desc">Paste <code>chrome://extensions</code> in the address bar and toggle <strong>Developer mode</strong> on in the top-right corner.</p>
+                  <button class="copy-btn" type="button" data-copy="chrome://extensions" data-copied-label="Copied &#10003;">Copy URL</button>
+                </div>
+                <div class="step-mock" aria-hidden="true">
+                  <div class="mock-bar">
+                    <span class="mock-url">chrome://extensions</span>
+                    <span class="mock-toggle">Developer mode <span class="mock-switch"></span></span>
+                  </div>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-head"><span class="step-num">3</span>Load unpacked &amp; pin to toolbar</div>
+                <p class="step-desc">Click <strong>Load unpacked</strong> in the top-left, choose the extracted folder, then click the puzzle icon to pin <strong>Fav Shelf</strong> to your toolbar.</p>
+                <div class="step-mock" aria-hidden="true">
+                  <div class="mock-bar">
+                    <span class="mock-action-btn">Load unpacked &rarr; select folder</span>
+                    <span class="mock-pin">Toolbar &rarr; Pin Fav Shelf</span>
+                  </div>
+                </div>
+              </li>
+            </ol>
+
+            <div class="install-faq">
+              <div><strong>Why ZIP instead of a .crx file?</strong> Modern Chrome automatically disables non-store .crx extensions after restart. Loading the unzipped folder stays reliably enabled.</div>
+              <div><strong>Will updating lose my bookmarks?</strong> No. All saves, notes, folders, and tags live in local browser storage; replacing the folder files and clicking Reload keeps everything intact.</div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -521,6 +972,7 @@
         </p>
         <div class="cta-row">
           <a class="btn-primary" href="https://chromewebstore.google.com/detail/ifgiobpmdaijddjmhpdffhkhcncpjmia" id="storeLinkZh" target="_blank" rel="noopener noreferrer">前往 Chrome 应用商店安装</a>
+          <a class="btn-china" href="#install-zh">国内免翻墙安装（Edge / 离线包）</a>
           <a class="btn-secondary" href="privacy.html">查看隐私政策</a>
         </div>
         <div class="platform-strip" aria-label="支持平台">
@@ -531,6 +983,91 @@
           <span class="platform-chip">通用网页剪藏</span>
           <span class="platform-chip">B 站 / 小红书 / 抖音</span>
           <span class="platform-chip">Obsidian 本地同步</span>
+        </div>
+      </section>
+
+      <section id="install-zh">
+        <div class="section-head">
+          <div class="section-kicker">国内免翻墙安装</div>
+          <h2>打不开谷歌商店？不用 VPN 也能 1 分钟装好。</h2>
+          <p class="section-desc">
+            Fav Shelf 100% 运行在本地浏览器里，同步 B 站、小红书、抖音与网页剪藏，以及接入 DeepSeek / 硅基流动 / 通义 / 火山方舟 / 本地 Ollama 均无需 VPN。优先推荐微软 Edge 商店直装，也可以用离线压缩包 3 步手动加载。
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <article class="install-card">
+            <span class="install-badge is-ok">推荐 &middot; 国内直连 &middot; 自动更新</span>
+            <h3>微软 Edge 外接程序商店</h3>
+            <p>
+              国内网络免 VPN 直接打开、一键安装，后续发布新版本会自动静默更新。Windows 电脑开机自带 Edge，macOS 也可免费安装使用。
+            </p>
+            <ul class="install-points">
+              <li><span class="check-dot" aria-hidden="true">&#10003;</span><span>无需 VPN，点开官方商店即可一键安装</span></li>
+              <li><span class="check-dot" aria-hidden="true">&#10003;</span><span>后续新版本自动静默更新，不用手动重装</span></li>
+              <li><span class="check-dot" aria-hidden="true">&#10003;</span><span>与 Chrome 版同一套代码，功能与侧边栏完全一致</span></li>
+            </ul>
+            <div class="install-cta-box">
+              <!-- TODO: Edge 商店过审后替换为真实链接：<a class="btn-primary" id="edgeStoreLinkZh" href="https://microsoftedge.microsoft.com/addons/detail/..." target="_blank" rel="noopener noreferrer">前往微软 Edge 商店一键安装</a> -->
+              <span class="btn-soon" id="edgeStoreLinkZh" aria-disabled="true">Edge 商店上线审核中</span>
+              <p class="install-hint">审核通过后将第一时间在此开放直连按钮；急用可先按右侧 3 步用离线包 30 秒装好。</p>
+            </div>
+          </article>
+
+          <article class="install-card">
+            <span class="install-badge is-tag">Chrome / 360 / QQ / 夸克等通用</span>
+            <h3>离线 ZIP 安装包（30 秒手动加载）</h3>
+            <div class="offline-bar">
+              <div class="offline-file">
+                <strong>fav-shelf-v1.0.0.zip</strong>
+                <span>约 915 KB &middot; 蓝奏云免登录直下 &middot; 提取码：<code>b0nm</code></span>
+              </div>
+              <a class="btn-primary" id="offlineZipLinkZh" href="https://wwbfo.lanzouq.com/iBlza4jfnsoj" target="_blank" rel="noopener noreferrer">下载离线 ZIP 包</a>
+            </div>
+
+            <ol class="step-list">
+              <li class="step-item">
+                <div class="step-head"><span class="step-num">1</span>下载并解压 ZIP 成文件夹</div>
+                <p class="step-desc">下载 <code>fav-shelf-v1.0.0.zip</code> 后右键解压成一个文件夹（打开能直接看到 <code>manifest.json</code>）。请把它放到固定位置（例如“文档”目录），装好后不要删除该文件夹。</p>
+                <div class="step-mock" aria-hidden="true">
+                  <div class="mock-folder">
+                    <span class="mock-folder-root">fav-shelf-v1.0.0/</span>
+                    <span class="mock-file-chip is-key">manifest.json</span>
+                    <span class="mock-file-chip">shelf/</span>
+                    <span class="mock-file-chip">icons/</span>
+                  </div>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-head"><span class="step-num">2</span>打开扩展管理页并开启「开发者模式」</div>
+                <div class="copy-row">
+                  <p class="step-desc">在浏览器地址栏输入 <code>chrome://extensions</code> 并回车，把页面右上角的 <strong>「开发者模式」</strong> 开关打开。</p>
+                  <button class="copy-btn" type="button" data-copy="chrome://extensions" data-copied-label="已复制 &#10003;">一键复制地址</button>
+                </div>
+                <div class="step-mock" aria-hidden="true">
+                  <div class="mock-bar">
+                    <span class="mock-url">chrome://extensions</span>
+                    <span class="mock-toggle">开发者模式 <span class="mock-switch"></span></span>
+                  </div>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-head"><span class="step-num">3</span>加载文件夹并固定到工具栏</div>
+                <p class="step-desc">点击左上角 <strong>「加载已解压的扩展程序」</strong>，选中第 1 步解压出来的文件夹；装完后点右上角拼图图标，将 <strong>Fav Shelf</strong> 固定到工具栏即可开始使用。</p>
+                <div class="step-mock" aria-hidden="true">
+                  <div class="mock-bar">
+                    <span class="mock-action-btn">加载已解压的扩展程序 &rarr; 选文件夹</span>
+                    <span class="mock-pin">右上角拼图 &rarr; 固定 Fav Shelf</span>
+                  </div>
+                </div>
+              </li>
+            </ol>
+
+            <div class="install-faq">
+              <div><strong>为什么不用 .crx 直接拖进去装？</strong> 新版 Chrome 会强制停用非商店来源的 .crx 插件；用“解压 ZIP + 开发者模式加载”最稳妥，重启浏览器也不会失效。</div>
+              <div><strong>以后升级会丢收藏吗？</strong> 不会。所有收藏、备注、文件夹和标签都保存在浏览器本地数据库里，升级时只需用新版文件覆盖原文件夹并在扩展页点刷新。</div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -645,6 +1182,10 @@
         return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
       }
 
+      const navInstall = document.getElementById('navInstall');
+      const navFeatures = document.getElementById('navFeatures');
+      const navPrivacy = document.getElementById('navPrivacy');
+
       function applyLang(lang) {
         root.dataset.lang = lang;
         root.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -652,6 +1193,10 @@
         document.title = lang === 'zh'
           ? 'Fav Shelf 收藏书架 — 本地优先的跨平台视觉书架'
           : 'Fav Shelf — Local-First Visual Bookmark Library';
+        const suffix = lang === 'zh' ? '-zh' : '';
+        if (navInstall) navInstall.setAttribute('href', `#install${suffix}`);
+        if (navFeatures) navFeatures.setAttribute('href', `#features${suffix}`);
+        if (navPrivacy) navPrivacy.setAttribute('href', `#privacy${suffix}`);
         safeSet('favShelfSiteLang', lang);
       }
 
@@ -680,6 +1225,48 @@
         const prefersDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         const isDark = root.dataset.theme === 'dark' || (!root.dataset.theme && prefersDark);
         applyTheme(isDark ? 'light' : 'dark');
+      });
+
+      function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise((resolve, reject) => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) resolve();
+            else reject(new Error('copy_failed'));
+          } catch (err) {
+            document.body.removeChild(ta);
+            reject(err);
+          }
+        });
+      }
+
+      document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
+        const originalLabel = btn.textContent;
+        let resetTimer = null;
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-copy') || '';
+          if (!target) return;
+          copyText(target).then(() => {
+            btn.textContent = btn.getAttribute('data-copied-label') || 'Copied';
+            btn.classList.add('is-copied');
+            if (resetTimer) clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+              btn.textContent = originalLabel;
+              btn.classList.remove('is-copied');
+            }, 2000);
+          }).catch(() => {});
+        });
       });
     })();
   </script>
