@@ -1,1274 +1,297 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fav Shelf — Local-First Visual Bookmark Library</title>
-  <meta name="description" content="A calm, 100% local-first visual bookmark library for Chrome & Edge. Sync X, GitHub Stars, YouTube, Reddit, and any web page. Export to Obsidian. No developer server.">
-  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFbElEQVR42u2YzWtcZRTG3z9h/oQLSWo/rN62SW1MjDfJwkk/TGrbJG0TuWDxY5FVwc+FI3XlQikoKoKDqAiCDuhGEHea1NWtunNzu9CVyCyFbo7PCSm0NC3NnXtnzrl5HvhBaHvf98xzfplMGgLDMAzDMAzDMAzDVJ9Dz87GICGbxHVfdgRS0AE5ELIt+VZH2lVUh8XrC8m42MJod6m/xa/OtkAXCCkF7bJlfvHx6kxyaHUmB0IqIdeOLS6+AdpASF/QrhtWlh+BjEvpO9p5NOjlx6DLZQwM7X4wv0LGK1j+CgZYwSBkkOgO4n4vP+LyzUkQ9Wn50w2QsXRr6E6mG/0QoA2EmKRd9fITlmye6v6f4NGL0zkQYpq8quW3WK4bWlUI0GWxbuiWvfyUpbojLVGAJANCXJGVs/wLSQSEuCQqQ4CURbolLUOADot0S6dnAR65kORAiEvyMgRgkY7pbfnnkxgIcU3cgwBPJkCIaxIKQAEoAAWokQDNtUV544O35f2vPzGBzqIz1U+AZQiwjEMM8dn3X8nNm/+ZRGez1pfusLAAB/EwECt889N3Zpd/C53RUmcH6yJA+taa+eXfQmetiQBTEGBKLODhu//Od4EpK9RDgI3ffnUjgM5aDwGWIMASDjGAOwGM9KY7pAAUgAJQAApAAXaah5eeSIBYwJsAVnrTHRYXYBECLOIQA7gTwEhvukMKQAEoAAWgABRgxwKcgwDncIgB3AlgpDfdYU0EuOZIgGt1EWASAkyKBfwJMGmF4gIcwMNALLDuSACd1UpvBygABSguwFkIcBaHGMCdAEZ60x1SAApAAShAIQEmIMCEWMCfABNWoAAUoKgAZyDAGRxigPXrjgTArFZ60x0WFmA/HgZiAW8CWOltPwWgABSAAlAAClBEgGceT4BYwJ0ARnrTHVIACkABKAAFoAA7zT48DMQC3gSw0tu+ngQ4DQFO4xADuBPASG+6QwpAAYoKMA4BxsUC/gQYtwIFoAAUgAIUEmABAizgEAO4E8BIb7pDCkABimUvHgZiAW8CWOltb28CHIMAx8QC69c3HAmwIVZ60x3WQ4DMkQBZXQSYhwDzOMQA7gQw0pvukAJsw42/c1l9/cVN9GsKsIsEuPrlR3edr39GAWougJ4xc2nhnnfo35V1DwUwJMC/3X/klfdaD3yX/lt9ZtcL8NDTjyVALPBLQQE+7Xwuo+dnd3yfPqPPFrlTZ7XSm+5wVwrw+59/yMprL/R8r56hZ1EAJwLoW/fVLz4s/X4980F/LFCAAQnww88/yvSl+cpm0LP1DgowAO738/jGX7m8dOVy32bRu/TO+33uqIcApyDAKRxigOnn5rcv+1t8yFue7fs8eqfevd1MOquV3nSHtRBAefndN+/4kDe/dnHgM+kMt39I1BktddajAEchwFGxxMqrz8uVj98Ra3PpTDqbtbl0h4UF2IOHgRDXUAAKUFSAkxDgJA4hnqEAFIACUIBiAozFQIhr4tBL9pzAIcQtodfgkJxFuiXvWYCRE2MdIMQlnTIESFmkW9IyBIhYpFuiUEZGjo9lQIgrslBWRo6PpkCIK9JQZnBgl6W6oRvKDg5tsVg3tEIVwcE5yzVPHqrKyNxoMjw3KsQuuqNQZXBJm0WbpR2qDi5pgIxlm0N30gj9yPDckQh0gRAT6C6i0M/gwpgSmFl+HAaR4SYkaGKAJgYhg0C7H8zyb5MgAhmX0Xe08yhYCAZpgDaX0je060awFgyVDDWP5EBIJeTacbCeoebhFugCIaWgXbaCtww9dTgFGRBSCO0uDd6DFxFtydABORd7T/KtjrSrKNQ5eIExSMgmcWAYhmEYhmEYhmGY6vM/ndT3iT1aRK8AAAAASUVORK5CYII=">
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #fcfcfb;
-      --surface: #ffffff;
-      --surface-subtle: #f5f6f8;
-      --ink: #111827;
-      --ink-soft: #4b5563;
-      --muted: #64748b;
-      --border: #e5e7eb;
-      --border-strong: #d1d5db;
-      --accent: #111827;
-      --accent-ink: #ffffff;
-      --ok: #15803d;
-      --ok-bg: #f0fdf4;
-      --ok-border: #bbf7d0;
-      --tag-bg: #eff6ff;
-      --tag-ink: #1d4ed8;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.045), 0 8px 24px rgba(15, 23, 42, 0.04);
-      --radius: 16px;
-    }
-
-    :root[data-theme="dark"] {
-      --bg: #0f1115;
-      --surface: #171a20;
-      --surface-subtle: #13161c;
-      --ink: #f3f4f6;
-      --ink-soft: #c5cbd6;
-      --muted: #9da6b8;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --accent: #eef0f4;
-      --accent-ink: #0f1115;
-      --ok: #4ade80;
-      --ok-bg: rgba(74, 222, 128, 0.12);
-      --ok-border: rgba(74, 222, 128, 0.28);
-      --tag-bg: rgba(96, 165, 250, 0.14);
-      --tag-ink: #93c5fd;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0f1115;
-        --surface: #171a20;
-        --surface-subtle: #13161c;
-        --ink: #f3f4f6;
-        --ink-soft: #c5cbd6;
-        --muted: #9da6b8;
-        --border: rgba(255, 255, 255, 0.09);
-        --border-strong: rgba(255, 255, 255, 0.18);
-        --accent: #eef0f4;
-        --accent-ink: #0f1115;
-        --ok: #4ade80;
-        --ok-bg: rgba(74, 222, 128, 0.12);
-        --ok-border: rgba(74, 222, 128, 0.28);
-        --tag-bg: rgba(96, 165, 250, 0.14);
-        --tag-ink: #93c5fd;
-        --shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
-      }
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 650;
-      font-size: 16px;
-      letter-spacing: -0.015em;
-    }
-
-    .brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      display: block;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-link {
-      font-size: 14px;
-      color: var(--ink-soft);
-      padding: 6px 10px;
-      border-radius: 8px;
-    }
-    .nav-link:hover { color: var(--ink); background: var(--surface-subtle); }
-
-    .pill-btn {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-soft);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      cursor: pointer;
-    }
-    .pill-btn:hover { color: var(--ink); border-color: var(--border-strong); }
-
-    /* Hero */
-    .hero {
-      padding: 76px 0 56px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 550;
-      color: var(--ok);
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 22px;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    h1 {
-      margin: 0 auto 18px;
-      max-width: 760px;
-      font-size: clamp(32px, 5vw, 52px);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      font-weight: 700;
-    }
-
-    .subtitle {
-      margin: 0 auto 32px;
-      max-width: 640px;
-      font-size: clamp(16px, 2vw, 19px);
-      color: var(--ink-soft);
-      line-height: 1.65;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 600;
-      font-size: 15px;
-      padding: 13px 24px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-    }
-    .btn-primary:hover { filter: brightness(0.92); }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 550;
-      font-size: 15px;
-      padding: 13px 22px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { border-color: var(--border-strong); }
-
-    .btn-china {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--ok-bg);
-      color: var(--ok);
-      font-weight: 600;
-      font-size: 15px;
-      padding: 13px 22px;
-      border-radius: 12px;
-      border: 1px solid var(--ok-border);
-    }
-    .btn-china:hover { filter: brightness(0.96); }
-
-    .btn-soon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--surface-subtle);
-      color: var(--ink-soft);
-      font-weight: 550;
-      font-size: 14.5px;
-      padding: 11px 18px;
-      border-radius: 11px;
-      border: 1px dashed var(--border-strong);
-      cursor: default;
-      user-select: none;
-    }
-
-    /* Install section */
-    .install-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .install-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .install-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      align-self: flex-start;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    .install-badge.is-ok {
-      color: var(--ok);
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-    }
-
-    .install-badge.is-tag {
-      color: var(--tag-ink);
-      background: var(--tag-bg);
-      border: 1px solid color-mix(in srgb, var(--tag-ink) 22%, transparent);
-    }
-
-    .install-card h3 {
-      margin: 0;
-      font-size: 20px;
-      line-height: 1.3;
-      letter-spacing: -0.015em;
-    }
-
-    .install-card > p {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--ink-soft);
-      line-height: 1.65;
-    }
-
-    .install-points {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 9px;
-    }
-
-    .install-points li {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 14px;
-      color: var(--ink-soft);
-      line-height: 1.5;
-    }
-
-    .install-points .check-dot {
-      flex: 0 0 auto;
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      border-radius: 50%;
-      background: var(--ok-bg);
-      color: var(--ok);
-      border: 1px solid var(--ok-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .install-cta-box {
-      margin-top: auto;
-      padding-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .install-hint {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .offline-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-    }
-
-    .offline-file {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .offline-file strong {
-      font-size: 14px;
-      color: var(--ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-weight: 600;
-    }
-
-    .step-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 14px;
-    }
-
-    .step-item {
-      padding: 14px 16px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .step-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .step-num {
-      flex: 0 0 auto;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: var(--accent-ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .step-desc {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-soft);
-      line-height: 1.6;
-    }
-
-    .step-desc code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink);
-    }
-
-    .copy-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .copy-btn {
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 550;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 4px 10px;
-      cursor: pointer;
-    }
-    .copy-btn:hover { background: var(--bg); }
-    .copy-btn.is-copied {
-      color: var(--ok);
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-    }
-
-    /* Lightweight inline step diagrams (light & dark adaptive) */
-    .step-mock {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--ink-soft);
-    }
-
-    .mock-folder {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    .mock-folder-root {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .mock-file-chip {
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--ink-soft);
-    }
-
-    .mock-file-chip.is-key {
-      color: var(--ok);
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      font-weight: 600;
-    }
-
-    .mock-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .mock-url {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--ink);
-    }
-
-    .mock-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 600;
-      color: var(--ok);
-    }
-
-    .mock-switch {
-      width: 30px;
-      height: 17px;
-      border-radius: 999px;
-      background: var(--ok);
-      position: relative;
-      display: inline-block;
-    }
-
-    .mock-switch::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: #ffffff;
-    }
-
-    .mock-action-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 7px;
-      background: var(--tag-bg);
-      color: var(--tag-ink);
-      border: 1px solid color-mix(in srgb, var(--tag-ink) 30%, transparent);
-      font-weight: 600;
-    }
-
-    .mock-pin {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--ink-soft);
-    }
-
-    .install-faq {
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--ink-soft);
-      line-height: 1.55;
-    }
-
-    .install-faq strong {
-      color: var(--ink);
-    }
-
-    .platform-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      max-width: 740px;
-      margin: 0 auto;
-    }
-
-    .platform-chip {
-      font-size: 13px;
-      color: var(--ink-soft);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-
-    /* Sections */
-    section {
-      padding: 44px 0;
-    }
-
-    .section-head {
-      max-width: 640px;
-      margin-bottom: 28px;
-    }
-
-    .section-kicker {
-      font-size: 12px;
-      font-weight: 650;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      margin: 0 0 10px;
-      font-size: clamp(24px, 3.2vw, 32px);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-
-    .section-desc {
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: 16px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 17px;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
-    }
-
-    .card p {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--ink-soft);
-      line-height: 1.65;
-    }
-
-    /* Privacy Guarantee Banner */
-    .trust-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .trust-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 12px;
-    }
-
-    .trust-list li {
-      padding: 12px 14px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 14px;
-      color: var(--ink-soft);
-    }
-
-    .trust-list strong {
-      color: var(--ink);
-      display: block;
-      margin-bottom: 2px;
-      font-size: 14.5px;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 48px;
-      border-top: 1px solid var(--border);
-      padding: 30px 0 42px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .footer-links a:hover { color: var(--ink); }
-
-    [data-lang-block] { display: none; }
-    html[data-lang="en"] [data-lang-block="en"] { display: block; }
-    html[data-lang="zh"] [data-lang-block="zh"] { display: block; }
-    html[data-lang="en"] [data-lang-inline="en"] { display: inline; }
-    html[data-lang="zh"] [data-lang-inline="zh"] { display: inline; }
-    [data-lang-inline] { display: none; }
-
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .install-grid { grid-template-columns: 1fr; }
-      .trust-panel { grid-template-columns: 1fr; padding: 24px; }
-    }
-
-    @media (max-width: 600px) {
-      .hero { padding: 52px 0 36px; }
-      .grid { grid-template-columns: 1fr; }
-      .nav-link.hide-sm { display: none; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fav Shelf — All your saves, one search</title>
+  <meta name="description" content="Fav Shelf brings bookmarks, videos, GitHub stars and web clippings together in a searchable local library. Install the browser extension for Chrome or Edge.">
+  <link rel="canonical" href="https://hu9956.github.io/fav-shelf-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hu9956.github.io/fav-shelf-site/">
+  <meta property="og:title" content="Fav Shelf 收藏书架 — 散落的收藏，一搜就到">
+  <meta property="og:description" content="集中搜索 7 个平台的收藏和网页剪藏。数据保存在本地，支持 Chrome 和 Edge。">
+  <meta property="og:image" content="https://hu9956.github.io/fav-shelf-site/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fav Shelf 收藏书架 · All your saves. One search.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon-128.png">
+  <script>
+    // Resolve preferences before the first paint, including in storage-restricted contexts.
+    const root = document.documentElement;
+    function saved(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    const query = new URLSearchParams(location.search).get('lang');
+    const language = [query, saved('favShelfSiteLang')].find(l => ['zh','en'].includes(l))
+      || (navigator.language.startsWith('zh') ? 'zh' : 'en');
+    root.lang = language === 'zh' ? 'zh-CN' : 'en';
+    root.dataset.lang = language;
+    const dark = matchMedia('(prefers-color-scheme: dark)');
+    root.dataset.theme = saved('favShelfSiteTheme') || (dark.matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="home.css">
+  <noscript><style>.app,.tools,.screen,.mobile-install {display:none!important} .desktop-install {display:flex!important} .features {display:block} .views button span span {display:block!important} .views button {cursor:default}</style></noscript>
+  <script defer src="home.js"></script>
 </head>
-<body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="index.html">
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFbElEQVR42u2YzWtcZRTG3z9h/oQLSWo/rN62SW1MjDfJwkk/TGrbJG0TuWDxY5FVwc+FI3XlQikoKoKDqAiCDuhGEHea1NWtunNzu9CVyCyFbo7PCSm0NC3NnXtnzrl5HvhBaHvf98xzfplMGgLDMAzDMAzDMAzDVJ9Dz87GICGbxHVfdgRS0AE5ELIt+VZH2lVUh8XrC8m42MJod6m/xa/OtkAXCCkF7bJlfvHx6kxyaHUmB0IqIdeOLS6+AdpASF/QrhtWlh+BjEvpO9p5NOjlx6DLZQwM7X4wv0LGK1j+CgZYwSBkkOgO4n4vP+LyzUkQ9Wn50w2QsXRr6E6mG/0QoA2EmKRd9fITlmye6v6f4NGL0zkQYpq8quW3WK4bWlUI0GWxbuiWvfyUpbojLVGAJANCXJGVs/wLSQSEuCQqQ4CURbolLUOADot0S6dnAR65kORAiEvyMgRgkY7pbfnnkxgIcU3cgwBPJkCIaxIKQAEoAAWokQDNtUV544O35f2vPzGBzqIz1U+AZQiwjEMM8dn3X8nNm/+ZRGez1pfusLAAB/EwECt889N3Zpd/C53RUmcH6yJA+taa+eXfQmetiQBTEGBKLODhu//Od4EpK9RDgI3ffnUjgM5aDwGWIMASDjGAOwGM9KY7pAAUgAJQAApAAXaah5eeSIBYwJsAVnrTHRYXYBECLOIQA7gTwEhvukMKQAEoAAWgABRgxwKcgwDncIgB3AlgpDfdYU0EuOZIgGt1EWASAkyKBfwJMGmF4gIcwMNALLDuSACd1UpvBygABSguwFkIcBaHGMCdAEZ60x1SAApAAShAIQEmIMCEWMCfABNWoAAUoKgAZyDAGRxigPXrjgTArFZ60x0WFmA/HgZiAW8CWOltPwWgABSAAlAAClBEgGceT4BYwJ0ARnrTHVIACkABKAAFoAA7zT48DMQC3gSw0tu+ngQ4DQFO4xADuBPASG+6QwpAAYoKMA4BxsUC/gQYtwIFoAAUgAIUEmABAizgEAO4E8BIb7pDCkABimUvHgZiAW8CWOltb28CHIMAx8QC69c3HAmwIVZ60x3WQ4DMkQBZXQSYhwDzOMQA7gQw0pvukAJsw42/c1l9/cVN9GsKsIsEuPrlR3edr39GAWougJ4xc2nhnnfo35V1DwUwJMC/3X/klfdaD3yX/lt9ZtcL8NDTjyVALPBLQQE+7Xwuo+dnd3yfPqPPFrlTZ7XSm+5wVwrw+59/yMprL/R8r56hZ1EAJwLoW/fVLz4s/X4980F/LFCAAQnww88/yvSl+cpm0LP1DgowAO738/jGX7m8dOVy32bRu/TO+33uqIcApyDAKRxigOnn5rcv+1t8yFue7fs8eqfevd1MOquV3nSHtRBAefndN+/4kDe/dnHgM+kMt39I1BktddajAEchwFGxxMqrz8uVj98Ra3PpTDqbtbl0h4UF2IOHgRDXUAAKUFSAkxDgJA4hnqEAFIACUIBiAozFQIhr4tBL9pzAIcQtodfgkJxFuiXvWYCRE2MdIMQlnTIESFmkW9IyBIhYpFuiUEZGjo9lQIgrslBWRo6PpkCIK9JQZnBgl6W6oRvKDg5tsVg3tEIVwcE5yzVPHqrKyNxoMjw3KsQuuqNQZXBJm0WbpR2qDi5pgIxlm0N30gj9yPDckQh0gRAT6C6i0M/gwpgSmFl+HAaR4SYkaGKAJgYhg0C7H8zyb5MgAhmX0Xe08yhYCAZpgDaX0je060awFgyVDDWP5EBIJeTacbCeoebhFugCIaWgXbaCtww9dTgFGRBSCO0uDd6DFxFtydABORd7T/KtjrSrKNQ5eIExSMgmcWAYhmEYhmEYhmGY6vM/ndT3iT1aRK8AAAAASUVORK5CYII=" alt="Fav Shelf icon" width="28" height="28">
-        <span>Fav Shelf</span>
-      </a>
-      <div class="nav-actions">
-        <a class="nav-link hide-sm" href="#install" id="navInstall">
-          <span data-lang-inline="en">Install</span>
-          <span data-lang-inline="zh">免翻墙安装</span>
-        </a>
-        <a class="nav-link hide-sm" href="#features" id="navFeatures">
-          <span data-lang-inline="en">Features</span>
-          <span data-lang-inline="zh">核心功能</span>
-        </a>
-        <a class="nav-link hide-sm" href="#privacy" id="navPrivacy">
-          <span data-lang-inline="en">Privacy</span>
-          <span data-lang-inline="zh">隐私承诺</span>
-        </a>
-        <a class="nav-link" href="privacy.html">
-          <span data-lang-inline="en">Privacy Policy</span>
-          <span data-lang-inline="zh">隐私政策</span>
-        </a>
-        <button class="pill-btn" id="langToggle" type="button" aria-label="Switch language">中文</button>
-        <button class="pill-btn" id="themeToggle" type="button" aria-label="Toggle theme">Theme</button>
-      </div>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7.6 7.6 0 0 0 10 10Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4.5 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1.5"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2q4.5 3 9 3v6q0 7-9 11-9-4-9-11V5q4.5 0 9-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></symbol>
+    <symbol id="bilibili" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></symbol>
+    <symbol id="xiaohongshu" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 2.5A3.5 3.5 0 0 0 2.5 6v12A3.5 3.5 0 0 0 6 21.5h13a1.5 1.5 0 0 0 1.5-1.5V4A1.5 1.5 0 0 0 19 2.5H6zm1.5 4.25h8a1 1 0 1 1 0 2h-8a1 1 0 0 1 0-2zm0 4.25h5.5a1 1 0 1 1 0 2H7.5a1 1 0 1 1 0-2zM6 16.5h12.5v3H6a1.5 1.5 0 0 1 0-3z"/></symbol>
+    <symbol id="douyin" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M12 2h3.5A5.5 5.5 0 0 0 21 7.5V11a9 9 0 0 1-5.5-1.88v6.48a6.4 6.4 0 1 1-5.4-6.32v3.6a2.9 2.9 0 1 0 1.9 2.72Z"/>
+    </symbol>
+    <symbol id="youtube" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+    <symbol id="reddit" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></symbol>
+    <symbol id="web" viewBox="0 0 24 24" ><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 3.6 9 13.5 13.5 0 0 1-3.6 9 13.5 13.5 0 0 1-3.6-9A13.5 13.5 0 0 1 12 3Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4Q9 12 2 13q7 1 8 9 1-8 8-9-7-1-8-9ZM19 2v6m-3-3h6"/></symbol>
+    <symbol id="switch" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-6v6h6m-5 4a8 8 0 0 0 14 5l3-3m0 6v-6h-6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.6 7.2 1-5.3 5.1 1.3 7.1-6.3-3.5-6.3 3.5 1.3-7.1-5.3-5.1 7.2-1z"/></symbol>
+    <symbol id="album" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 11h18"/></symbol>
+    <symbol id="read" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M13 4v16M6 9h4m-4 4h3"/></symbol>
+    <symbol id="edge-logo" viewBox="0 0 24 24" stroke="none">
+      <path fill="#1078d0" d="M22.8 16A11.5 11.5 0 0 1 .6 12c0-3.7 3.2-7.1 7.5-7.1 4 0 6.2 2.2 6.4 5.5-2-3.5-6.9-1.7-6.9 2.2 0 5.6 8.7 8.1 15.2 3.4Z"/>
+      <path fill="#074d9c" d="M22.8 16c-6.8 4.7-17.9-1-12.6-7.2C1 12.3 7.7 25 18 21a11 11 0 0 0 4.8-5Z"/>
+      <path fill="#18bda8" d="M.6 12A11.5 11.5 0 0 1 23.4 10c.7 6.6-8.7 7.6-11.7 3.5 4.2 1.3 5-3.1 1-5.5C8.5 5.4 3.1 7.7.6 12Z"/>
+    </symbol>
+    <symbol id="browser-logo" viewBox="0 0 24 24" stroke="none">
+      <circle cx="12" cy="12" r="11.7" fill="#fff"/><path d="M2.8 6.7A10.65 10.65 0 0 1 21.6 7.3H12A4.7 4.7 0 0 0 8 14.4Z" fill="#ef4940"/>
+      <path d="M21.55 7.25A10.65 10.65 0 0 1 12 22.65l4.1-8.3a4.7 4.7 0 0 0-4.1-7.1Z" fill="#fbc32e"/>
+      <path d="M12.1 22.65A10.65 10.65 0 0 1 2.8 6.6l5.1 7.8a4.7 4.7 0 0 0 8.2 0Z" fill="#27ae60"/>
+      <circle cx="12" cy="12" r="4.86" fill="white"/><circle cx="12" cy="12" r="3.9" fill="#3685ed"/>
+    </symbol>
+  </svg>
+  <header class="mast">
+    <a href="#top" class="brand"><img src="icon-128.png" alt="" width="40" height="40">Fav Shelf<span class="zh">收藏书架</span></a>
+    <nav id="navigation">
+      <a href="#demo"><span class="zh">互动体验</span><span class="en">Try it</span></a>
+      <a href="#features"><span class="zh">功能实拍</span><span class="en">Features</span></a>
+      <a href="#install"><span class="zh">安装指南</span><span class="en">Installation</span></a>
+      <a href="#privacy"><span class="zh">隐私</span><span class="en">Privacy</span></a>
+    </nav>
+    <div class="tools">
+      <button id="langToggle" data-label="切换到英文|Switch to Chinese"><svg><use href="#web"/></svg><span class="zh" lang="en">EN</span><span class="en" lang="zh-CN">中文</span></button>
+      <button id="themeToggle" data-label="切换明暗主题|Toggle color theme"><svg><use class="night" href="#moon"/><use class="day" href="#sun"/></svg></button>
+      <button id="menuToggle" aria-expanded="false" aria-controls="navigation" data-label="导航菜单|Navigation menu"><svg><use href="#menu"/></svg></button>
     </div>
   </header>
-
-  <main class="container">
-    <!-- ENGLISH -->
-    <div data-lang-block="en">
-      <section class="hero">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> 100% Local-First &middot; No Developer Server</div>
-        <h1>One calm visual library for everything you save.</h1>
-        <p class="subtitle">
-          Collect, search, read, and organize your X bookmarks, GitHub Stars, YouTube playlists, Reddit saves, and any web page directly inside Chrome &amp; Edge. Sync cleanly to Obsidian or keep everything offline on your own device.
-        </p>
-        <div class="cta-row">
-          <a class="btn-primary" href="https://chromewebstore.google.com/detail/ifgiobpmdaijddjmhpdffhkhcncpjmia" id="storeLinkEn" target="_blank" rel="noopener noreferrer">Install on Chrome Web Store</a>
-          <a class="btn-secondary" href="#install">Edge &amp; Offline Install</a>
-          <a class="btn-secondary" href="privacy.html">Read Privacy Policy</a>
+  <main>
+    <section class="intro" aria-labelledby="headline">
+      <div class="lead">
+        <div class="orbits" aria-hidden="true">
+          <div class="tile x"><svg><use href="#x"/></svg></div>
+          <div class="tile bilibili"><svg><use href="#bilibili"/></svg></div>
+          <div class="tile youtube"><svg><use href="#youtube"/></svg></div>
+          <div class="tile rednote">小红书</div>
+          <div class="tile github"><svg><use href="#github"/></svg></div>
+          <div class="tile douyin">
+            <svg viewBox="0 0 24 24">
+              <use href="#douyin" x="-.85" y="-.75" color="#00f6ef"/>
+              <use href="#douyin" x=".85" y=".75" color="#ff0050"/>
+            </svg>
+          </div>
         </div>
-        <div class="platform-strip" aria-label="Supported platforms">
-          <span class="platform-chip">X (Twitter) Bookmarks</span>
-          <span class="platform-chip">GitHub Stars &amp; READMEs</span>
-          <span class="platform-chip">YouTube &amp; Subtitles</span>
-          <span class="platform-chip">Reddit Saved</span>
-          <span class="platform-chip">Universal Web Clipper</span>
-          <span class="platform-chip">Obsidian Vault Sync</span>
-          <span class="platform-chip">Bilibili / Xiaohongshu / Douyin (Optional)</span>
+        <h1 id="headline"><span class="zh">散落的收藏，</span><span class="en">All your saves. </span><em><span class="zh">一搜就到</span><span class="en">One search.</span></em></h1>
+        <p><span class="zh">把 7 个平台的收藏和网页放进同一个书架，<br>随时搜索，还能让 AI 帮你整理。</span><span class="en">Search saves from 7 platforms and the web in one place. Let AI help you organize them.</span></p>
+        <div class="actions desktop-install">
+          <a class="primary" target="_blank" rel="noopener noreferrer" href="https://chromewebstore.google.com/detail/ifgiobpmdaijddjmhpdffhkhcncpjmia"><svg aria-hidden="true"><use href="#browser-logo"/></svg><span class="zh">添加到 Chrome</span><span class="en">Add to Chrome</span></a>
+          <a class="secondary" target="_blank" rel="noopener noreferrer" href="https://microsoftedge.microsoft.com/addons/detail/eakagnibbiokpcngmniaanjcmcbkijba"><svg aria-hidden="true"><use href="#edge-logo"/></svg><span class="zh">添加到 Edge</span><span class="en">Add to Edge</span></a>
         </div>
-      </section>
-
-      <section id="install">
-        <div class="section-head">
-          <div class="section-kicker">Install Options</div>
-          <h2>Install on Chrome, Edge, or load offline in 30 seconds.</h2>
-          <p class="section-desc">
-            No Chrome Web Store access on your network? Use Microsoft Edge Add-ons for direct automatic updates, or load the signed-off offline ZIP package in any Chromium browser.
-          </p>
+        <div class="actions mobile-install">
+          <button class="primary copy-site"><svg aria-hidden="true"><use href="#copy"/></svg><span class="zh">复制官网链接</span><span class="en">Copy site link</span></button>
+          <a class="secondary" href="#install"><span class="zh">电脑安装指南</span><span class="en">Desktop guide</span></a>
         </div>
-
-        <div class="install-grid">
-          <article class="install-card">
-            <span class="install-badge is-ok">Recommended &middot; Direct Access &middot; Auto-Update</span>
-            <h3>Microsoft Edge Add-ons</h3>
-            <p>
-              Works out of the box without a VPN in mainland China and receives silent updates automatically. Pre-installed on Windows and available free on macOS.
-            </p>
-            <ul class="install-points">
-              <li><span class="check-dot" aria-hidden="true">&#10003;</span><span>One-click official store install with no VPN required</span></li>
-              <li><span class="check-dot" aria-hidden="true">&#10003;</span><span>Automatic background updates whenever new versions ship</span></li>
-              <li><span class="check-dot" aria-hidden="true">&#10003;</span><span>100% identical Manifest V3 build and Side Panel experience</span></li>
-            </ul>
-            <div class="install-cta-box">
-              <!-- TODO: Replace with <a class="btn-primary" id="edgeStoreLinkEn" href="https://microsoftedge.microsoft.com/addons/detail/..." target="_blank" rel="noopener noreferrer">Install on Microsoft Edge Add-ons</a> once approved -->
-              <span class="btn-soon" id="edgeStoreLinkEn" aria-disabled="true">Edge Add-ons Review in Progress</span>
-              <p class="install-hint">Direct link will appear here right after Microsoft review completes. In the meantime, use the 3-step offline ZIP on the right.</p>
+        <div class="assurance"><svg aria-hidden="true"><use href="#shield"/></svg><span class="zh">本地存储 · 无需注册 · 不影响原平台收藏</span><span class="en">Stored locally · No account · Originals untouched</span></div>
+        <a class="offline textlink" href="#offline"><svg aria-hidden="true"><use href="#down"/></svg><span class="zh">国内离线安装</span><span class="en">Install from ZIP</span></a>
+      </div>
+      <div id="demo" class="frame">
+        <section class="app" data-label="收藏书架互动演示|Interactive Fav Shelf demo">
+          <div class="toolbar">
+            <h2><span class="zh">全部收藏</span><span class="en">All saves</span><small class="count" aria-live="polite"></small></h2>
+            <div class="search">
+              <svg><use href="#search"/></svg>
+              <input type="search" id="keyword" data-label="搜索示例收藏|Search sample saves" autocomplete="off">
+              <button class="ask" data-label="体验 AI 整理示例|Try the AI sorting demo" aria-haspopup="dialog"><svg><use href="#spark"/></svg><span class="zh">问 AI</span><span class="en">Ask AI</span></button>
             </div>
-          </article>
-
-          <article class="install-card">
-            <span class="install-badge is-tag">Chrome &amp; Chromium Offline Package</span>
-            <h3>Offline ZIP Package (3-Step Setup)</h3>
-            <div class="offline-bar">
-              <div class="offline-file">
-                <strong>fav-shelf-v1.0.0.zip</strong>
-                <span>~915 KB &middot; Access code: <code>b0nm</code> &middot; Chrome / Edge / Arc / Brave</span>
-              </div>
-              <a class="btn-primary" id="offlineZipLinkEn" href="https://wwbfo.lanzouq.com/iBlza4jfnsoj" target="_blank" rel="noopener noreferrer">Download ZIP</a>
+            <button class="show-sync" aria-haspopup="dialog"><svg><use href="#switch"/></svg><span class="zh">同步预览</span><span class="en">Sync preview</span></button>
+          </div>
+          <div class="controls">
+            <div class="filters">
+              <button data-filter="all" aria-pressed="true"><span class="zh">全部</span><span class="en">All</span></button>
+              <button data-filter="star"><svg class="gold"><use href="#star"/></svg><span class="zh">星标</span><span class="en">Starred</span></button>
+              <details class="platforms">
+                <summary><span class="extra-count">+3</span><span class="zh">更多</span><span class="en">more</span></summary>
+                <div class="extra"></div>
+              </details>
             </div>
-
-            <ol class="step-list">
-              <li class="step-item">
-                <div class="step-head"><span class="step-num">1</span>Download &amp; unzip to a permanent folder</div>
-                <p class="step-desc">Extract <code>fav-shelf-v1.0.0.zip</code> into a folder you will keep (for example inside Documents) so <code>manifest.json</code> is directly inside it.</p>
-                <div class="step-mock" aria-hidden="true">
-                  <div class="mock-folder">
-                    <span class="mock-folder-root">fav-shelf-v1.0.0/</span>
-                    <span class="mock-file-chip is-key">manifest.json</span>
-                    <span class="mock-file-chip">shelf/</span>
-                    <span class="mock-file-chip">icons/</span>
-                  </div>
-                </div>
-              </li>
-              <li class="step-item">
-                <div class="step-head"><span class="step-num">2</span>Open Extensions &amp; enable Developer mode</div>
-                <div class="copy-row">
-                  <p class="step-desc">Paste <code>chrome://extensions</code> in the address bar and toggle <strong>Developer mode</strong> on in the top-right corner.</p>
-                  <button class="copy-btn" type="button" data-copy="chrome://extensions" data-copied-label="Copied &#10003;">Copy URL</button>
-                </div>
-                <div class="step-mock" aria-hidden="true">
-                  <div class="mock-bar">
-                    <span class="mock-url">chrome://extensions</span>
-                    <span class="mock-toggle">Developer mode <span class="mock-switch"></span></span>
-                  </div>
-                </div>
-              </li>
-              <li class="step-item">
-                <div class="step-head"><span class="step-num">3</span>Load unpacked &amp; pin to toolbar</div>
-                <p class="step-desc">Click <strong>Load unpacked</strong> in the top-left, choose the extracted folder, then click the puzzle icon to pin <strong>Fav Shelf</strong> to your toolbar.</p>
-                <div class="step-mock" aria-hidden="true">
-                  <div class="mock-bar">
-                    <span class="mock-action-btn">Load unpacked &rarr; select folder</span>
-                    <span class="mock-pin">Toolbar &rarr; Pin Fav Shelf</span>
-                  </div>
-                </div>
-              </li>
-            </ol>
-
-            <div class="install-faq">
-              <div><strong>Why ZIP instead of a .crx file?</strong> Modern Chrome automatically disables non-store .crx extensions after restart. Loading the unzipped folder stays reliably enabled.</div>
-              <div><strong>Will updating lose my bookmarks?</strong> No. All saves, notes, folders, and tags live in local browser storage; replacing the folder files and clicking Reload keeps everything intact.</div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="features">
-        <div class="section-head">
-          <div class="section-kicker">Why Fav Shelf</div>
-          <h2>Built for thousands of real bookmarks, not toy demos.</h2>
-          <p class="section-desc">
-            Designed around fast local indexing, keyboard-first reading, and complete data ownership.
-          </p>
-        </div>
-
-        <div class="grid">
-          <article class="card">
-            <h3>Multi-Platform Visual Shelf</h3>
-            <p>Unify X posts, GitHub repositories, YouTube videos, Reddit threads, and clipped articles in one responsive visual library with customizable cover styles, folders, and tags.</p>
-          </article>
-          <article class="card">
-            <h3>Built for 10,000+ Saves</h3>
-            <p>Powered by a local IndexedDB engine with instant multi-keyword search (<code>@author</code>, <code>#tag</code>, <code>platform:</code>, <code>is:unread</code>), Saved Views, and cross-platform duplicate merge.</p>
-          </article>
-          <article class="card">
-            <h3>Survives Deleted Posts</h3>
-            <p>Read-only upstream sync never modifies your accounts. When an original tweet or post gets deleted or unsaved upstream, Fav Shelf keeps your archived local copy safe.</p>
-          </article>
-          <article class="card">
-            <h3>Obsidian &amp; Local Ownership</h3>
-            <p>One-click sync to any local folder or Obsidian Vault as clean Markdown with YAML frontmatter and cached covers, plus lossless JSON backup export and import.</p>
-          </article>
-          <article class="card">
-            <h3>Reader, Notes &amp; Split-View Video</h3>
-            <p>Read GitHub READMEs, YouTube/Bilibili subtitles, and clipped articles without distractions. Jot notes on any save, or open videos alongside a Chrome Side Panel companion.</p>
-          </article>
-          <article class="card">
-            <h3>Optional AI (Off by Default)</h3>
-            <p>Stay 100% AI-free, or connect your own API key (OpenAI-compatible, Gemini) or offline local Ollama for Ask AI research with clickable citations, streaming translation, and safe batch organization.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="privacy">
-        <div class="trust-panel">
-          <div>
-            <div class="section-kicker">Privacy Architecture</div>
-            <h2>Your browser is the database. Nothing goes to us.</h2>
-            <p class="section-desc">
-              Most bookmark managers ask you to create a cloud account and upload your cookies or saved history to their servers. Fav Shelf runs completely inside your own browser.
-            </p>
-            <div style="margin-top: 20px;">
-              <a class="btn-secondary" href="privacy.html">Full Privacy Policy &rarr;</a>
+            <div class="layout">
+              <button id="folders" aria-controls="groups" aria-pressed="true" data-label="显示或隐藏文件夹|Show or hide folders"><svg><use href="#album"/></svg></button>
+              <button id="layout" aria-pressed="false" data-label="切换列表视图|Toggle list view"><svg><use href="#list"/></svg></button>
+              <button id="original" aria-haspopup="dialog" data-label="放大查看原始界面|View actual screenshot"><svg><use href="#expand"/></svg></button>
             </div>
           </div>
-          <ul class="trust-list">
-            <li>
-              <strong>Zero Developer Backend</strong>
-              We do not collect, store, track, or sell your bookmarks, browsing history, or account credentials.
-            </li>
-            <li>
-              <strong>No Cookie Storage or Forwarding</strong>
-              Chrome sends session credentials directly to each official platform endpoint for sync. Fav Shelf never saves, logs, or forwards them to the developer or any third party.
-            </li>
-            <li>
-              <strong>Least-Privilege Permissions</strong>
-              No <code>&lt;all_urls&gt;</code> permission. Web clipping uses on-demand <code>activeTab</code>; YouTube, Reddit, and AI providers are strictly opt-in.
-            </li>
-            <li>
-              <strong>BYOK &amp; Offline Ollama</strong>
-              AI features are off by default. When enabled, requests go directly from your browser to the provider or local Ollama endpoint you choose.
-            </li>
-          </ul>
-        </div>
-      </section>
-    </div>
-
-    <!-- CHINESE -->
-    <div data-lang-block="zh">
-      <section class="hero">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> 100% 本地优先 &middot; 无需开发者服务器</div>
-        <h1>把散落各平台的收藏，收进一座安静的本地书架。</h1>
-        <p class="subtitle">
-          在 Chrome 与 Edge 中一站式同步、搜索、阅读并整理你的 X（推特）、GitHub Stars、YouTube、Reddit、任意网页，以及可选的 B 站、小红书与抖音收藏。一键同步至 Obsidian，数据完全握在自己手里。
-        </p>
-        <div class="cta-row">
-          <a class="btn-primary" href="https://chromewebstore.google.com/detail/ifgiobpmdaijddjmhpdffhkhcncpjmia" id="storeLinkZh" target="_blank" rel="noopener noreferrer">前往 Chrome 应用商店安装</a>
-          <a class="btn-china" href="#install-zh">国内免翻墙安装（Edge / 离线包）</a>
-          <a class="btn-secondary" href="privacy.html">查看隐私政策</a>
-        </div>
-        <div class="platform-strip" aria-label="支持平台">
-          <span class="platform-chip">X（推特）书签</span>
-          <span class="platform-chip">GitHub Stars &amp; README</span>
-          <span class="platform-chip">YouTube 与字幕</span>
-          <span class="platform-chip">Reddit 收藏</span>
-          <span class="platform-chip">通用网页剪藏</span>
-          <span class="platform-chip">B 站 / 小红书 / 抖音</span>
-          <span class="platform-chip">Obsidian 本地同步</span>
-        </div>
-      </section>
-
-      <section id="install-zh">
-        <div class="section-head">
-          <div class="section-kicker">国内免翻墙安装</div>
-          <h2>打不开谷歌商店？不用 VPN 也能 1 分钟装好。</h2>
-          <p class="section-desc">
-            Fav Shelf 100% 运行在本地浏览器里，同步 B 站、小红书、抖音与网页剪藏，以及接入 DeepSeek / 硅基流动 / 通义 / 火山方舟 / 本地 Ollama 均无需 VPN。优先推荐微软 Edge 商店直装，也可以用离线压缩包 3 步手动加载。
-          </p>
-        </div>
-
-        <div class="install-grid">
-          <article class="install-card">
-            <span class="install-badge is-ok">推荐 &middot; 国内直连 &middot; 自动更新</span>
-            <h3>微软 Edge 外接程序商店</h3>
-            <p>
-              国内网络免 VPN 直接打开、一键安装，后续发布新版本会自动静默更新。Windows 电脑开机自带 Edge，macOS 也可免费安装使用。
-            </p>
-            <ul class="install-points">
-              <li><span class="check-dot" aria-hidden="true">&#10003;</span><span>无需 VPN，点开官方商店即可一键安装</span></li>
-              <li><span class="check-dot" aria-hidden="true">&#10003;</span><span>后续新版本自动静默更新，不用手动重装</span></li>
-              <li><span class="check-dot" aria-hidden="true">&#10003;</span><span>与 Chrome 版同一套代码，功能与侧边栏完全一致</span></li>
-            </ul>
-            <div class="install-cta-box">
-              <!-- TODO: Edge 商店过审后替换为真实链接：<a class="btn-primary" id="edgeStoreLinkZh" href="https://microsoftedge.microsoft.com/addons/detail/..." target="_blank" rel="noopener noreferrer">前往微软 Edge 商店一键安装</a> -->
-              <span class="btn-soon" id="edgeStoreLinkZh" aria-disabled="true">Edge 商店上线审核中</span>
-              <p class="install-hint">审核通过后将第一时间在此开放直连按钮；急用可先按右侧 3 步用离线包 30 秒装好。</p>
-            </div>
-          </article>
-
-          <article class="install-card">
-            <span class="install-badge is-tag">Chrome / 360 / QQ / 夸克等通用</span>
-            <h3>离线 ZIP 安装包（30 秒手动加载）</h3>
-            <div class="offline-bar">
-              <div class="offline-file">
-                <strong>fav-shelf-v1.0.0.zip</strong>
-                <span>约 915 KB &middot; 蓝奏云免登录直下 &middot; 提取码：<code>b0nm</code></span>
-              </div>
-              <a class="btn-primary" id="offlineZipLinkZh" href="https://wwbfo.lanzouq.com/iBlza4jfnsoj" target="_blank" rel="noopener noreferrer">下载离线 ZIP 包</a>
-            </div>
-
-            <ol class="step-list">
-              <li class="step-item">
-                <div class="step-head"><span class="step-num">1</span>下载并解压 ZIP 成文件夹</div>
-                <p class="step-desc">下载 <code>fav-shelf-v1.0.0.zip</code> 后右键解压成一个文件夹（打开能直接看到 <code>manifest.json</code>）。请把它放到固定位置（例如“文档”目录），装好后不要删除该文件夹。</p>
-                <div class="step-mock" aria-hidden="true">
-                  <div class="mock-folder">
-                    <span class="mock-folder-root">fav-shelf-v1.0.0/</span>
-                    <span class="mock-file-chip is-key">manifest.json</span>
-                    <span class="mock-file-chip">shelf/</span>
-                    <span class="mock-file-chip">icons/</span>
-                  </div>
-                </div>
-              </li>
-              <li class="step-item">
-                <div class="step-head"><span class="step-num">2</span>打开扩展管理页并开启「开发者模式」</div>
-                <div class="copy-row">
-                  <p class="step-desc">在浏览器地址栏输入 <code>chrome://extensions</code> 并回车，把页面右上角的 <strong>「开发者模式」</strong> 开关打开。</p>
-                  <button class="copy-btn" type="button" data-copy="chrome://extensions" data-copied-label="已复制 &#10003;">一键复制地址</button>
-                </div>
-                <div class="step-mock" aria-hidden="true">
-                  <div class="mock-bar">
-                    <span class="mock-url">chrome://extensions</span>
-                    <span class="mock-toggle">开发者模式 <span class="mock-switch"></span></span>
-                  </div>
-                </div>
-              </li>
-              <li class="step-item">
-                <div class="step-head"><span class="step-num">3</span>加载文件夹并固定到工具栏</div>
-                <p class="step-desc">点击左上角 <strong>「加载已解压的扩展程序」</strong>，选中第 1 步解压出来的文件夹；装完后点右上角拼图图标，将 <strong>Fav Shelf</strong> 固定到工具栏即可开始使用。</p>
-                <div class="step-mock" aria-hidden="true">
-                  <div class="mock-bar">
-                    <span class="mock-action-btn">加载已解压的扩展程序 &rarr; 选文件夹</span>
-                    <span class="mock-pin">右上角拼图 &rarr; 固定 Fav Shelf</span>
-                  </div>
-                </div>
-              </li>
-            </ol>
-
-            <div class="install-faq">
-              <div><strong>为什么不用 .crx 直接拖进去装？</strong> 新版 Chrome 会强制停用非商店来源的 .crx 插件；用“解压 ZIP + 开发者模式加载”最稳妥，重启浏览器也不会失效。</div>
-              <div><strong>以后升级会丢收藏吗？</strong> 不会。所有收藏、备注、文件夹和标签都保存在浏览器本地数据库里，升级时只需用新版文件覆盖原文件夹并在扩展页点刷新。</div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="features-zh">
-        <div class="section-head">
-          <div class="section-kicker">核心特性</div>
-          <h2>为上万条真实收藏打造，快、稳、不丢帖。</h2>
-          <p class="section-desc">
-            本地数据库极速检索、键盘优先的沉浸阅读，外加随时可带走的 Markdown 与 JSON 备份。
-          </p>
-        </div>
-
-        <div class="grid">
-          <article class="card">
-            <h3>跨平台视觉书架</h3>
-            <p>将 X 推文、GitHub 仓库、YouTube/B 站视频、Reddit 帖子、小红书/抖音及网页剪藏统一呈现，支持多套封面风格、文件夹拖拽与标签体系。</p>
-          </article>
-          <article class="card">
-            <h3>万级收藏毫秒检索</h3>
-            <p>内置本地 IndexedDB 存储引擎，支持多关键词、<code>@作者</code>、<code>#标签</code>、<code>platform:</code>、已读/未归档筛选、已存视图与跨平台去重合并。</p>
-          </article>
-          <article class="card">
-            <h3>原帖消失也能留档</h3>
-            <p>严格只读同步，绝不改动你在原平台的任何数据；即便原帖被删除或取消收藏，本地依然完整保留“原帖已消失”归档副本。</p>
-          </article>
-          <article class="card">
-            <h3>Obsidian 与数据自主权</h3>
-            <p>通过本地文件系统权限一键同步为带 YAML 元数据的 Markdown 笔记与封面资源，支持多卷 JSON 无损备份与合并导入。</p>
-          </article>
-          <article class="card">
-            <h3>沉浸阅读器与侧边栏伴看</h3>
-            <p>内置 GitHub README 渲染器、YouTube/B 站字幕阅读与随手备注；观看视频时可通过 Chrome 侧边栏分屏记笔记与切换队列。</p>
-          </article>
-          <article class="card">
-            <h3>可选 AI 套件（默认关闭）</h3>
-            <p>不开启时完全隐形；开启后支持自带 API Key（OpenAI 兼容、Gemini 等）或本地离线 Ollama，提供带引用来源的 Ask AI 问答、流式双语翻译与安全批量整理。</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="privacy-zh">
-        <div class="trust-panel">
-          <div>
-            <div class="section-kicker">隐私架构</div>
-            <h2>你的浏览器就是数据库，我们不收你的任何数据。</h2>
-            <p class="section-desc">
-              无需注册账号，不上传 Cookie，不建云端监控。你的所有收藏、备注、标签和缓存都只存在你自己的设备里。
-            </p>
-            <div style="margin-top: 20px;">
-              <a class="btn-secondary" href="privacy.html">阅读完整隐私政策 &rarr;</a>
-            </div>
+          <div class="organized" hidden>
+            <span role="status"></span>
+            <button id="undoPlan"><span class="zh">撤销整理</span><span class="en">Undo</span></button>
           </div>
-          <ul class="trust-list">
-            <li>
-              <strong>零开发者服务器采集</strong>
-              我们不收集、不存储、不追踪、不出售你的任何收藏内容、浏览记录或账号凭据。
-            </li>
-            <li>
-              <strong>凭证零保存、不转发第三方</strong>
-              同步时 Chrome 仅将登录凭证直接发往对应平台官网；Fav Shelf 绝不保存、不记录，也不会转发给开发者或任何第三方服务器。
-            </li>
-            <li>
-              <strong>最小权限原则</strong>
-              绝不申请 <code>&lt;all_urls&gt;</code> 全网权限；网页剪藏仅在点击时读取当前标签页，YouTube、Reddit 与 AI 接口均按需授权。
-            </li>
-            <li>
-              <strong>自带 Key 与本地 Ollama</strong>
-              AI 功能默认关闭；开启后请求直接从你的浏览器发往你自选的模型接口或本机 Ollama，不经由开发者中转。
-            </li>
-          </ul>
+          <div class="folders" id="groups"></div>
+          <div class="results" id="matches"></div>
+          <button class="reset" hidden><span class="zh">清空搜索和筛选</span><span class="en">Clear search and filters</span></button>
+          <button class="more" aria-controls="matches"></button>
+        </section>
+        <noscript><img src="assets/shelf-en.webp" alt="Fav Shelf"></noscript>
+      </div>
+    </section>
+    <dialog id="sortDemo" aria-labelledby="sortTitle">
+      <div class="bar">
+        <svg aria-hidden="true"><use href="#spark"/></svg><strong id="sortTitle"><span class="zh">AI 整理体验</span><span class="en">AI sorting demo</span></strong>
+        <button id="closeSort" autofocus data-label="关闭|Close"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+      </div>
+      <div class="sort-body">
+        <p class="prompt"><span class="zh">帮我把这 8 条收藏按主题分组，打上标签。</span><span class="en">Group these 8 saves by topic and add tags.</span></p>
+        <p id="sortStatus" role="status"></p>
+        <div id="suggestions"></div>
+      </div>
+      <div class="sort-actions">
+        <small><span class="zh">本地模拟，仅操作示例收藏</span><span class="en">Simulation · Sample saves only</span></small>
+        <button class="primary" id="applyPlan" disabled></button>
+      </div>
+    </dialog>
+    <section id="features" class="section features">
+      <span id="features-zh" class="anchor"></span>
+      <div class="feature-copy">
+        <h2><span class="zh">收藏之后，<br>还能这样用</span><span class="en">After you hit save</span></h2>
+        <div class="views">
+          <button><svg><use href="#album"/></svg>
+            <span><strong class="zh">按主题放进文件夹</strong><strong class="en">Group saves by topic</strong>
+              <span class="zh">把不同平台的内容拖进同一个文件夹。再搜作者、关键词或标签，缩小范围。</span><span class="en">Drag saves from different sites into a folder. Narrow the results by author, tag or keyword.</span></span>
+          </button>
+          <button aria-pressed="true"><svg><use href="#spark"/></svg>
+            <span><strong class="zh">让 AI 先列出整理方案</strong><strong class="en">Review an AI sorting plan</strong>
+              <span class="zh">试着问「把这 8 条收藏分组打标签」。先看分组，确认后再整理，分错了还能撤销。</span><span class="en">Ask AI to group and tag your saves. Review the proposed folders before applying changes, or undo them later.</span></span>
+          </button>
+          <button><svg><use href="#read"/></svg>
+            <span><strong class="zh">读原文，对照翻译和摘要</strong><strong class="en">Translate and summarize</strong>
+              <span class="zh">打开一条收藏，在原文和译文间切换。把有用的摘要存进备注，下次接着看。</span><span class="en">Switch between the original and a translation. Save an AI summary as a note for next time.</span></span>
+          </button>
+          <button><svg><use href="#switch"/></svg>
+            <span><strong class="zh">同步收藏，导出备份</strong><strong class="en">Sync and back up</strong>
+              <span class="zh">按需开启 X、GitHub、YouTube、Reddit、B 站、小红书和抖音。用 JSON 备份，或导出 Markdown 到本地。</span><span class="en">Choose X, GitHub, YouTube, Reddit, Bilibili, Xiaohongshu or Douyin. Export JSON backups or local Markdown files.</span></span>
+          </button>
         </div>
-      </section>
-    </div>
+      </div>
+      <button class="screen" aria-haspopup="dialog" data-label="放大产品实拍|Enlarge screenshot">
+        <img class="backdrop" loading="lazy" alt="">
+        <span class="focus"><img loading="lazy" alt=""></span>
+        <span><svg><use href="#expand"/></svg></span>
+      </button>
+    </section>
+    <section class="install section" id="install" aria-labelledby="installTitle">
+      <span id="install-zh" class="anchor"></span>
+      <h2 id="installTitle"><span class="zh">在电脑上安装收藏书架</span><span class="en">Install Fav Shelf on desktop</span></h2>
+      <div class="actions desktop-install">
+          <a class="primary" target="_blank" rel="noopener noreferrer" href="https://chromewebstore.google.com/detail/ifgiobpmdaijddjmhpdffhkhcncpjmia"><svg aria-hidden="true"><use href="#browser-logo"/></svg><span class="zh">添加到 Chrome</span><span class="en">Add to Chrome</span></a>
+          <a class="secondary" target="_blank" rel="noopener noreferrer" href="https://microsoftedge.microsoft.com/addons/detail/eakagnibbiokpcngmniaanjcmcbkijba"><svg aria-hidden="true"><use href="#edge-logo"/></svg><span class="zh">添加到 Edge</span><span class="en">Add to Edge</span></a>
+      </div>
+      <div class="mobile-install handoff">
+        <p><span class="zh">复制链接，在电脑上的 Chrome 或 Edge 中打开。</span><span class="en">Copy the link and open it in Chrome or Edge on your computer.</span></p>
+        <button class="primary copy-site"><svg aria-hidden="true"><use href="#copy"/></svg><span class="zh">复制官网链接</span><span class="en">Copy site link</span></button>
+      </div>
+      <h3 id="offline"><span class="zh">商店打不开？用 ZIP 离线安装</span><span class="en">Can’t reach the store? Install from ZIP</span></h3>
+      <div class="downloads">
+        <div>
+          <a href="https://wwbfo.lanzouq.com/iBlza4jfnsoj" class="primary" target="_blank" rel="noopener noreferrer"><svg><use href="#down"/></svg><span class="zh">蓝奏云下载 ZIP</span><span class="en">Download ZIP</span></a>
+          <span class="meta">v1.0.0 · 915 KB</span>
+        </div>
+        <div class="access">
+          <span class="zh">提取码</span><span class="en">Access code</span>
+          <code>b0nm</code>
+          <button data-copy="b0nm"><svg><use href="#copy"/></svg><span class="zh">复制</span><span class="en">Copy</span></button>
+        </div>
+      </div>
+      <ol class="steps">
+        <li>
+          <div class="drawing">
+            <div class="folder"><span>manifest.json</span></div>
+          </div>
+          <h3><span class="zh">解压安装包</span><span class="en">Unzip the package</span></h3>
+          <p><span class="zh">把 ZIP 解压到固定位置。打开文件夹，应能直接看到 <code>manifest.json</code>。安装后请保留这个文件夹。</span><span class="en">Extract the ZIP to a permanent folder. Check that <code>manifest.json</code> is directly inside. Keep the folder after installation.</span></p>
+        </li>
+        <li>
+          <div class="drawing">
+            <div class="browser"><span></span><div><span class="zh">开发者模式</span><span class="en">Developer mode</span><i></i></div></div>
+          </div>
+          <h3><span class="zh">打开开发者模式</span><span class="en">Enable developer mode</span></h3>
+          <p><span class="zh">复制对应的地址，粘贴到浏览器地址栏，按回车，再打开「开发者模式」。</span><span class="en">Paste the matching address into your browser, press Enter and turn on Developer mode.</span></p>
+          <button data-copy="chrome://extensions" data-label="复制 Chrome 扩展页地址|Copy Chrome extensions address"><code>chrome://extensions</code><svg><use href="#copy"/></svg></button>
+          <button data-copy="edge://extensions" data-label="复制 Edge 扩展页地址|Copy Edge extensions address"><code>edge://extensions</code><svg><use href="#copy"/></svg></button>
+        </li>
+        <li>
+          <div class="drawing">
+            <div class="load"><img src="icon-128.png" width="32" height="32" alt="">Fav Shelf<svg viewBox="0 0 24 24"><path d="m3 2 17 11-8 1-4 7Z"/></svg></div>
+          </div>
+          <h3><span class="zh">加载扩展</span><span class="en">Load the extension</span></h3>
+          <p><span class="zh">点「加载已解压的扩展程序」，选择刚才的文件夹。在工具栏固定 Fav Shelf，在弹窗中保存当前网页。</span><span class="en">Click Load unpacked and choose the folder. Pin Fav Shelf to your toolbar and use the toolbar popup to save a page.</span></p>
+        </li>
+      </ol>
+    </section>
+    <section class="faq section" id="faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle"><span class="zh">常见问题</span><span class="en">Frequently asked questions</span></h2>
+      <details><summary><span class="zh">收藏书架免费吗？</span><span class="en">Is Fav Shelf free?</span></summary><p><span class="zh">收藏、搜索、整理和本地备份都可以免费使用，无需注册。使用第三方 AI 服务时，服务商可能会收费。</span><span class="en">Saving, searching, organizing and local backups are free, with no account required. Third-party AI providers may charge for usage.</span></p></details>
+      <details><summary><span class="zh">之前收藏的内容也能同步吗？</span><span class="en">Can I bring in older saves?</span></summary><p><span class="zh">可以。在「同步」里开启需要的平台。不同平台可读取的历史范围不同，小红书和抖音等来源可能需要你打开收藏页并向下浏览。普通网页由你手动剪藏。</span><span class="en">Yes. Enable a source in Sync. Available history varies by platform. For sites such as Xiaohongshu and Douyin, open your saved items and scroll to load more. Clip individual web pages manually.</span></p></details>
+      <details><summary><span class="zh">从书架移除收藏，会影响原平台吗？</span><span class="en">Will removing a save affect the original?</span></summary><p><span class="zh">不会。平台同步是只读的。你在书架里移除收藏、分组或添加标签，都不会改动原平台的收藏。</span><span class="en">No. Sync is read-only. Removing, grouping or tagging items in Fav Shelf leaves your original saves untouched.</span></p></details>
+      <details><summary><span class="zh">使用 AI 需要 API 密钥吗？</span><span class="en">Do I need an API key for AI?</span></summary><p><span class="zh">AI 默认关闭。使用云端模型时，请配置服务地址和自己的 API 密钥，相关内容会发送给该服务商。也可以连接电脑上的 Ollama，使用本地模型。</span><span class="en">AI is off by default. To use a remote model, configure its endpoint and your API key. Relevant content is sent to that provider. You can also connect to a local model with Ollama.</span></p></details>
+      <details><summary><span class="zh">换电脑时，怎么迁移收藏和笔记？</span><span class="en">How do I move my library to another computer?</span></summary><p><span class="zh">数据保存在当前浏览器中。先从「同步与备份」导出 JSON，再在新电脑的扩展里导入。卸载扩展或清除浏览器数据前，也请先备份。</span><span class="en">Your library lives in your browser. Export JSON from Sync & Backup, then import it in the extension on your new computer. Back up before uninstalling or clearing browser data.</span></p></details>
+      <details><summary><span class="zh">同步时会读取我的密码吗？</span><span class="en">Does sync read my passwords?</span></summary><p><span class="zh">不需要向收藏书架提供平台密码。部分平台会使用你在浏览器中已有的登录状态来读取收藏。登录凭证不会发送给开发者。</span><span class="en">You never need to give Fav Shelf a platform password. Some sources use your existing browser session to retrieve saves. Session credentials are never sent to the developer.</span></p></details>
+      <details>
+        <summary><span class="zh">如何更新离线版？</span><span class="en">How do I update an offline installation?</span></summary>
+        <p><span class="zh">先导出 JSON 备份。将新版 ZIP 解压到原来的文件夹，覆盖旧文件，再到扩展管理页点「重新加载」。不要先卸载扩展，卸载可能清除本地数据。</span><span class="en">Export a JSON backup first. Extract the new ZIP into the original folder, replace the old files and click Reload on the extensions page. Uninstalling can erase local data.</span></p>
+      </details>
+      <details>
+        <summary><span class="zh">为什么提供 ZIP 离线包？</span><span class="en">Why a ZIP file?</span></summary>
+        <p><span class="zh">如果无法访问商店，可以用浏览器的「加载已解压的扩展程序」功能安装 ZIP 里的文件。只从信任的来源获取扩展，并检查它请求的权限。</span><span class="en">If the store is unavailable, use Load unpacked to install the extracted files. Only install extensions from sources you trust and review the permissions they request.</span></p>
+      </details>
+    </section>
+
+    <section class="privacy" id="privacy" aria-labelledby="privacyTitle">
+      <span id="privacy-zh" class="anchor"></span>
+      <svg aria-hidden="true"><use href="#shield"/></svg>
+      <h2 id="privacyTitle"><span class="zh">你的收藏，保存在本地</span><span class="en">Your library stays on your device</span></h2>
+      <p><span class="zh">不用注册 Fav Shelf 账号。收藏和笔记保存在浏览器中，开发者不收集你的收藏或登录凭证。同步时，浏览器直接连接对应平台。网页剪藏只在你点击时读取当前页。</span><span class="en">No Fav Shelf account needed. Your browser stores your bookmarks and notes. We don’t collect your saves or credentials. Sync connects directly to each platform. The clipper reads the current page only when you ask.</span></p>
+      <p><span class="zh">AI 默认关闭。开启后，相关内容会发往你选择的模型服务或本机 Ollama。</span><span class="en">AI is off by default. If enabled, relevant content goes to your chosen provider or local Ollama instance.</span></p>
+      <a class="textlink" href="privacy.html"><span class="zh">阅读隐私政策</span><span class="en">Read the privacy policy</span><svg><use href="#arrow"/></svg></a>
+    </section>
   </main>
-
   <footer>
-    <div class="container footer-inner">
-      <div>
-        Copyright &copy; 2026 xiaohu. All rights reserved.
-      </div>
-      <div class="footer-links">
-        <a href="privacy.html">
-          <span data-lang-inline="en">Privacy Policy</span>
-          <span data-lang-inline="zh">隐私政策</span>
-        </a>
-        <a href="mailto:firlefynalica@gmail.com">firlefynalica@gmail.com</a>
-      </div>
-    </div>
+    <a href="#top" class="brand"><img src="icon-128.png" width="28" height="28" alt="">Fav Shelf</a>
+    <span>© 2026 xiaohu</span>
+    <a class="textlink" href="#top"><span class="zh">回到顶部 ↑</span><span class="en">Back to top ↑</span></a>
+    <a href="mailto:firlefynalica@gmail.com">firlefynalica@gmail.com</a>
   </footer>
-
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const langToggle = document.getElementById('langToggle');
-      const themeToggle = document.getElementById('themeToggle');
-
-      function safeGet(key) {
-        try { return window.localStorage.getItem(key); } catch { return null; }
-      }
-      function safeSet(key, value) {
-        try { window.localStorage.setItem(key, value); } catch {}
-      }
-
-      function resolveInitialLang() {
-        try {
-          const params = new URLSearchParams(window.location.search);
-          const q = params.get('lang');
-          if (q === 'zh' || q === 'en') return q;
-        } catch {}
-        const saved = safeGet('favShelfSiteLang');
-        if (saved === 'zh' || saved === 'en') return saved;
-        return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
-      }
-
-      const navInstall = document.getElementById('navInstall');
-      const navFeatures = document.getElementById('navFeatures');
-      const navPrivacy = document.getElementById('navPrivacy');
-
-      function applyLang(lang) {
-        root.dataset.lang = lang;
-        root.lang = lang === 'zh' ? 'zh-CN' : 'en';
-        langToggle.textContent = lang === 'zh' ? 'EN' : '中文';
-        document.title = lang === 'zh'
-          ? 'Fav Shelf 收藏书架 — 本地优先的跨平台视觉书架'
-          : 'Fav Shelf — Local-First Visual Bookmark Library';
-        const suffix = lang === 'zh' ? '-zh' : '';
-        if (navInstall) navInstall.setAttribute('href', `#install${suffix}`);
-        if (navFeatures) navFeatures.setAttribute('href', `#features${suffix}`);
-        if (navPrivacy) navPrivacy.setAttribute('href', `#privacy${suffix}`);
-        safeSet('favShelfSiteLang', lang);
-      }
-
-      function applyTheme(theme) {
-        if (theme === 'dark' || theme === 'light') {
-          root.dataset.theme = theme;
-          safeSet('favShelfSiteTheme', theme);
-        }
-        const prefersDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        const isDark = root.dataset.theme === 'dark' || (!root.dataset.theme && prefersDark);
-        themeToggle.textContent = isDark ? 'Light' : 'Dark';
-      }
-
-      const savedTheme = safeGet('favShelfSiteTheme');
-      if (savedTheme === 'dark' || savedTheme === 'light') {
-        root.dataset.theme = savedTheme;
-      }
-      applyTheme();
-      applyLang(resolveInitialLang());
-
-      langToggle.addEventListener('click', () => {
-        applyLang(root.dataset.lang === 'zh' ? 'en' : 'zh');
-      });
-
-      themeToggle.addEventListener('click', () => {
-        const prefersDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        const isDark = root.dataset.theme === 'dark' || (!root.dataset.theme && prefersDark);
-        applyTheme(isDark ? 'light' : 'dark');
-      });
-
-      function copyText(text) {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          return navigator.clipboard.writeText(text);
-        }
-        return new Promise((resolve, reject) => {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            const ok = document.execCommand('copy');
-            document.body.removeChild(ta);
-            if (ok) resolve();
-            else reject(new Error('copy_failed'));
-          } catch (err) {
-            document.body.removeChild(ta);
-            reject(err);
-          }
-        });
-      }
-
-      document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
-        const originalLabel = btn.textContent;
-        let resetTimer = null;
-        btn.addEventListener('click', () => {
-          const target = btn.getAttribute('data-copy') || '';
-          if (!target) return;
-          copyText(target).then(() => {
-            btn.textContent = btn.getAttribute('data-copied-label') || 'Copied';
-            btn.classList.add('is-copied');
-            if (resetTimer) clearTimeout(resetTimer);
-            resetTimer = setTimeout(() => {
-              btn.textContent = originalLabel;
-              btn.classList.remove('is-copied');
-            }, 2000);
-          }).catch(() => {});
-        });
-      });
-    })();
-  </script>
+  <dialog id="viewer" aria-labelledby="dialogTitle">
+    <div class="bar">
+      <strong id="dialogTitle"></strong>
+      <button id="magnify" data-label="切换截图缩放|Toggle screenshot zoom" aria-pressed="false"><svg><use href="#search"/></svg></button>
+      <button data-label="上一张|Previous" id="prev"><svg><use href="#arrow"/></svg></button>
+      <button data-label="下一张|Next" id="next"><svg><use href="#arrow"/></svg></button>
+      <button data-label="关闭|Close" id="close" autofocus><svg><use href="#close-icon"/></svg></button>
+    </div>
+    <div class="zoom" tabindex="0" role="button" aria-pressed="false" data-label="切换截图缩放|Toggle screenshot zoom"><span class="focus"><img alt=""></span></div>
+  </dialog>
+  <div class="feedback" role="status"></div>
 </body>
 </html>
