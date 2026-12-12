@@ -8,11 +8,52 @@ const remember = (key, value) => {
 };
 
 const menu = $('#navigation');
+const mast = $('.mast');
+const sections = $$('#navigation a').map(link => ({link, target: $(link.hash)}));
+let currentLink;
+function positionMarker() {
+  if (!currentLink) return;
+  const link = currentLink.getBoundingClientRect();
+  if (!link.width) return; // Collapsed mobile menu
+  menu.style.setProperty('--marker-x', (link.left - menu.getBoundingClientRect().left) + 'px');
+  menu.style.setProperty('--marker-width', link.width + 'px');
+}
+new ResizeObserver(positionMarker).observe(menu);
+
+let mastProgress = 0;
+function updateNavigation() {
+  const cutoff = Math.max(100, Math.min(220, innerHeight * .3));
+  // The last section can be too short to reach the top of a tall viewport.
+  const atEnd = scrollY + innerHeight >= root.scrollHeight - 1;
+  const active = atEnd ? sections.at(-1) : sections.findLast(({target}) =>
+    target.getBoundingClientRect().top <= cutoff);
+  const progress = Math.min(1, Math.max(0, scrollY / 100));
+  if (progress !== mastProgress) {
+    mastProgress = progress;
+    mast.style.setProperty('--mast-progress', progress);
+  }
+  if (currentLink === active?.link) return;
+  currentLink?.removeAttribute('aria-current');
+  currentLink = active?.link;
+  currentLink?.setAttribute('aria-current', 'location');
+  positionMarker();
+}
+window.addEventListener('scroll', updateNavigation, {passive:true});
+window.addEventListener('resize', updateNavigation);
+new ResizeObserver(updateNavigation).observe($('main'));
+
 function showMenu(open) {
   menu.classList.toggle('open', open);
   $('#menuToggle').setAttribute('aria-expanded', String(open));
 }
-$('#menuToggle').onclick = () => showMenu(!menu.classList.contains('open'));
+$('#menuToggle').onclick = e => {
+  const open = !menu.classList.contains('open');
+  showMenu(open);
+  if (open && !e.detail) menu.querySelector('a').focus();
+};
+menu.addEventListener('focusout', e => {
+  if (!menu.contains(e.relatedTarget) && e.relatedTarget !== $('#menuToggle')) showMenu(false);
+});
 document.addEventListener('click', e => {
   if (!e.target.closest('#menuToggle')) showMenu(false);
 });

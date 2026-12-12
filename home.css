@@ -14,11 +14,17 @@
   --glow: #f3f9ff;
   --mist: #e2f0ff;
   --ease: cubic-bezier(.2,.8,.2,1);
+  --mast-height:84px;
+  --compact-height:64px;
   font: 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   color: var(--ink);
   background: var(--paper);
   scroll-behavior:smooth;
-  scroll-padding-top:26px;
+  scroll-padding-top:var(--compact-height);
+}
+/* Keep the sky behind the fixed header during trackpad overscroll. */
+@media (hover:hover) and (pointer:fine) {
+  :root {overscroll-behavior-y:none}
 }
 :root[data-theme=dark] {
   color-scheme:dark;
@@ -39,7 +45,7 @@
 * {box-sizing:border-box}
 body,h1,h2,h3,p {margin:0}
 /* Crop the sky proportionally so the pixel blocks stay square on narrow screens. */
-body {isolation:isolate}
+body {isolation:isolate;padding-top:var(--mast-height)}
 body::before {
   content:"";position:absolute;inset:0 0 auto;height:min(930px,69vw);z-index:-1;pointer-events:none;
   background:var(--sky) center 35% / cover no-repeat;
@@ -56,12 +62,41 @@ svg {display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap
 :focus-visible {outline:3px solid #289d71;outline-offset:3px}
 ::selection {background:#b8f4d7;color:#0e291b}
 .mast,.tools,nav,.brand,.tools button,.actions,.primary,.secondary,.assurance,.toolbar,.controls,.filters,.layout,.search,.app button:not(.pocket,.save),.source,.screen>span:last-child,.textlink {display:flex;align-items:center;justify-content:center}
-.mast {width:min(89%,1216px);height:84px;margin:auto;position:relative;justify-content:space-between;z-index:3}
+@property --mast-progress {
+  syntax:"<number>";
+  inherits:true;
+  initial-value:0;
+}
+.mast {
+  --mast-progress:0;
+  --blur:blur(calc(16px * var(--mast-progress)));
+  position:fixed;inset:0 0 auto;z-index:3;justify-content:space-between;
+  height:calc(var(--mast-height) - (var(--mast-height) - var(--compact-height)) * var(--mast-progress));
+  padding-inline:max(5.5%,(100% - 1216px)/2);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  /* Soften large mouse-wheel steps without waiting for a scroll threshold. */
+  transition:--mast-progress 90ms ease-out;
+}
+.mast::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  opacity:var(--mast-progress);box-shadow:0 1px var(--line);
+}
+.mast .brand img {transform:scale(calc(1 - .15 * var(--mast-progress)))}
+#demo,.organized {scroll-margin-top:16px}
 .brand {gap:9px;font-size:23px;letter-spacing:-1px;font-weight:750;white-space:nowrap}
 .brand .zh {font-size:17px;letter-spacing:-.04em;margin-left:1px}
-nav {position:absolute;left:50%;transform:translateX(-50%);gap:40px;color:var(--text);font-size:15px;font-weight:500}
+nav {position:absolute;left:50%;transform:translateX(-50%);gap:34px;color:var(--text);font-size:15px;font-weight:500;white-space:nowrap}
 nav a,.tools button {padding:10px 0}
-nav a:hover,.tools button:hover,.brand:hover {color:var(--green)}
+nav a:hover,nav a[aria-current],.tools button:hover,.brand:hover {color:var(--green)}
+@media(min-width:821px) {
+  nav:has(a[aria-current])::after {
+    content:"";position:absolute;left:0;bottom:6px;height:2px;border-radius:2px;
+    background:var(--green);width:var(--marker-width);transform:translateX(var(--marker-x));
+    transition:transform .25s var(--ease),width .25s var(--ease);
+  }
+}
 .tools {gap:13px;font-size:14px;font-weight:550}
 .tools button {min-width:36px;gap:6px}
 #themeToggle::before {content:'';height:16px;border-left:1px solid var(--line);margin-right:10px}
@@ -250,7 +285,7 @@ mark {background:#ffea94;color:#402e00;border-radius:3px}
 .screen[data-view="3"] .focus img {width:389%;transform:translate(-72%,-5.6%)}
 .screen>span:last-child {position:absolute;right:16px;bottom:16px;background:var(--ink);color:var(--paper);border-radius:50%;width:44px;height:44px}
 .screen:hover>span:last-child {transform:scale(1.08)}
-.install {border-top:1px solid var(--line);max-width:1080px;padding-bottom:45px}
+.install {max-width:1080px;padding-bottom:45px}
 .faq {max-width:860px;padding-top:42px}
 .faq h2 {margin-bottom:32px}
 .faq summary {min-height:62px}
@@ -361,7 +396,7 @@ dialog[open] {animation:open .3s var(--ease)}
 }
 @media(min-width:821px) and (max-height:820px) {
   body::before {height:min(830px,69vw)}
-  .mast {height:72px}
+  :root {--mast-height:72px}
   .lead {padding:34px 0 32px}
   .actions {margin:20px 0 12px}
   .lead p {margin-top:21px}
@@ -374,11 +409,11 @@ dialog[open] {animation:open .3s var(--ease)}
   .tile.douyin {--x:84%}
 }
 @media(max-width:1140px) {
+  nav {gap:22px}
   .filters button,.filters summary {padding-inline:7px}
 }
 @media(max-width:1000px) {
-  .mast {width:93%}
-  nav {gap:22px}
+  .mast {padding-inline:3.5%}
   .brand .zh {display:none}
   .lead p {max-width:55%;font-size:16px}
   .frame {width:94%}
@@ -392,6 +427,15 @@ dialog[open] {animation:open .3s var(--ease)}
   .steps {gap:20px}
 }
 @media(max-width:820px) {
+  :root {--mast-height:66px;--compact-height:56px}
+  #menuToggle {display:flex!important}
+  nav {
+    display:none;top:100%;flex-direction:column;width:90%;align-items:stretch;gap:0;
+    max-height:calc(100dvh - var(--mast-height) - 10px);overflow:auto;
+    border-radius:16px;padding:10px 18px;background:var(--card);box-shadow:0 12px 24px #152e321a;border:1px solid var(--line);
+  }
+  nav.open {display:flex}
+  nav a[aria-current] {text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
   .toolbar {grid-template-columns:1fr 1fr}
   .search {grid-row:2;grid-column:1/-1}
   .folders {display:flex;overflow:auto;margin:-16px -3% 12px;padding:20px 3% 6px;scrollbar-width:none}
@@ -416,14 +460,11 @@ dialog[open] {animation:open .3s var(--ease)}
   :root {--sky:url("assets/sky-mobile.webp")}
   :root[data-theme=dark] {--sky:url("assets/sky-dusk-mobile.webp")}
   body::before {height:min(800px,192vw)}
-  .mast {width:90%;height:66px}
+  .mast {padding-inline:5%}
   .brand {font-size:20px;gap:6px}
   .brand img {width:34px;height:34px}
   .tools {gap:6px}
-  #menuToggle {display:flex!important}
   #themeToggle::before {display:none}
-  nav {display:none;position:absolute;top:60px;flex-direction:column;width:100%;align-items:stretch;gap:0;border-radius:16px;padding:10px 18px;background:var(--card);box-shadow:0 12px 24px #152e321a;border:1px solid var(--line)}
-  nav.open {display:flex}
   .lead {padding:48px 0 30px}
   .lead br {display:block}
   h1,[data-lang=en] h1 {font-size:clamp(34px,10.5vw,56px);line-height:1.17;letter-spacing:-.04em}
@@ -504,6 +545,7 @@ dialog[open] {animation:open .3s var(--ease)}
   @keyframes appear {from {opacity:0;translate:0 8px}}
 }
 @media(prefers-reduced-motion:reduce) {
-  html {scroll-behavior:auto}
+  :root {scroll-behavior:auto;--mast-height:var(--compact-height)}
+  .mast .brand img {transform:none}
   *,*::before,*::after {animation:none!important;transition:none!important}
 }

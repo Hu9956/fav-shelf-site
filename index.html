@@ -31,7 +31,7 @@
     root.dataset.theme = saved('favShelfSiteTheme') || (dark.matches ? 'dark' : 'light');
   </script>
   <link rel="stylesheet" href="home.css">
-  <noscript><style>.app,.tools,.screen,.mobile-install {display:none!important} .desktop-install {display:flex!important} .features {display:block} .views button span span {display:block!important} .views button {cursor:default}</style></noscript>
+  <noscript><style>.mast {position:absolute} .app,.tools,.screen,.mobile-install {display:none!important} .desktop-install {display:flex!important} .features {display:block} .views button span span {display:block!important} .views button {cursor:default}</style></noscript>
   <script defer src="home.js"></script>
 </head>
 <body id="top">
@@ -77,11 +77,12 @@
   </svg>
   <header class="mast">
     <a href="#top" class="brand"><img src="icon-128.png" alt="" width="40" height="40">Fav Shelf<span class="zh">收藏书架</span></a>
-    <nav id="navigation">
+    <nav id="navigation" data-label="主导航|Main navigation">
       <a href="#demo"><span class="zh">互动体验</span><span class="en">Try it</span></a>
       <a href="#features"><span class="zh">功能实拍</span><span class="en">Features</span></a>
+      <a href="#privacy"><span class="zh">隐私安全</span><span class="en">Privacy</span></a>
       <a href="#install"><span class="zh">安装指南</span><span class="en">Installation</span></a>
-      <a href="#privacy"><span class="zh">隐私</span><span class="en">Privacy</span></a>
+      <a href="#faq"><span class="zh">常见问题</span><span class="en">FAQ</span></a>
     </nav>
     <div class="tools">
       <button id="langToggle" data-label="切换到英文|Switch to Chinese"><svg><use href="#web"/></svg><span class="zh" lang="en">EN</span><span class="en" lang="zh-CN">中文</span></button>
@@ -200,6 +201,15 @@
         <span><svg><use href="#expand"/></svg></span>
       </button>
     </section>
+    <section class="privacy" id="privacy" aria-labelledby="privacyTitle">
+      <span id="privacy-zh" class="anchor"></span>
+      <svg aria-hidden="true"><use href="#shield"/></svg>
+      <h2 id="privacyTitle"><span class="zh">你的收藏，保存在本地</span><span class="en">Your library stays on your device</span></h2>
+      <p><span class="zh">不用注册 Fav Shelf 账号。收藏和笔记保存在浏览器中，开发者不收集你的收藏或登录凭证。同步时，浏览器直接连接对应平台。网页剪藏只在你点击时读取当前页。</span><span class="en">No Fav Shelf account needed. Your browser stores your bookmarks and notes. We don’t collect your saves or credentials. Sync connects directly to each platform. The clipper reads the current page only when you ask.</span></p>
+      <p><span class="zh">AI 默认关闭。开启后，相关内容会发往你选择的模型服务或本机 Ollama。</span><span class="en">AI is off by default. If enabled, relevant content goes to your chosen provider or local Ollama instance.</span></p>
+      <a class="textlink" href="privacy.html"><span class="zh">阅读隐私政策</span><span class="en">Read the privacy policy</span><svg><use href="#arrow"/></svg></a>
+    </section>
+
     <section class="install section" id="install" aria-labelledby="installTitle">
       <span id="install-zh" class="anchor"></span>
       <h2 id="installTitle"><span class="zh">在电脑上安装收藏书架</span><span class="en">Install Fav Shelf on desktop</span></h2>
@@ -265,15 +275,6 @@
         <summary><span class="zh">为什么提供 ZIP 离线包？</span><span class="en">Why a ZIP file?</span></summary>
         <p><span class="zh">如果无法访问商店，可以用浏览器的「加载已解压的扩展程序」功能安装 ZIP 里的文件。只从信任的来源获取扩展，并检查它请求的权限。</span><span class="en">If the store is unavailable, use Load unpacked to install the extracted files. Only install extensions from sources you trust and review the permissions they request.</span></p>
       </details>
-    </section>
-
-    <section class="privacy" id="privacy" aria-labelledby="privacyTitle">
-      <span id="privacy-zh" class="anchor"></span>
-      <svg aria-hidden="true"><use href="#shield"/></svg>
-      <h2 id="privacyTitle"><span class="zh">你的收藏，保存在本地</span><span class="en">Your library stays on your device</span></h2>
-      <p><span class="zh">不用注册 Fav Shelf 账号。收藏和笔记保存在浏览器中，开发者不收集你的收藏或登录凭证。同步时，浏览器直接连接对应平台。网页剪藏只在你点击时读取当前页。</span><span class="en">No Fav Shelf account needed. Your browser stores your bookmarks and notes. We don’t collect your saves or credentials. Sync connects directly to each platform. The clipper reads the current page only when you ask.</span></p>
-      <p><span class="zh">AI 默认关闭。开启后，相关内容会发往你选择的模型服务或本机 Ollama。</span><span class="en">AI is off by default. If enabled, relevant content goes to your chosen provider or local Ollama instance.</span></p>
-      <a class="textlink" href="privacy.html"><span class="zh">阅读隐私政策</span><span class="en">Read the privacy policy</span><svg><use href="#arrow"/></svg></a>
     </section>
   </main>
   <footer>
