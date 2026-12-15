@@ -1,24 +1,31 @@
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en" data-themed-media>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fav Shelf — All your saves, one search</title>
-  <meta name="description" content="Fav Shelf brings bookmarks, videos, GitHub stars and web clippings together in a searchable local library. Install the browser extension for Chrome or Edge.">
+  <title>Fav Shelf — All your saves, one shelf</title>
+  <meta name="description" content="Fav Shelf brings bookmarks, videos, GitHub stars and web clippings together in one local library organized by topic. Install the browser extension for Chrome or Edge.">
   <link rel="canonical" href="https://hu9956.github.io/fav-shelf-site/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hu9956.github.io/fav-shelf-site/">
-  <meta property="og:title" content="Fav Shelf 收藏书架 — 散落的收藏，一搜就到">
-  <meta property="og:description" content="集中搜索 7 个平台的收藏和网页剪藏。数据保存在本地，支持 Chrome 和 Edge。">
-  <meta property="og:image" content="https://hu9956.github.io/fav-shelf-site/assets/share.png">
+  <meta property="og:title" content="所有收藏，一个书架 · Fav Shelf">
+  <meta property="og:description" content="把 7 个平台的收藏和网页放在一起，按主题整理。All your saves. One shelf.">
+  <meta property="og:image" content="https://hu9956.github.io/fav-shelf-site/assets/v2/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Fav Shelf 收藏书架 · All your saves. One search.">
+  <meta property="og:image:alt" content="Fav Shelf 收藏书架 · All your saves. One shelf.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon-128.png">
   <script>
     // Resolve preferences before the first paint, including in storage-restricted contexts.
     const root = document.documentElement;
+    // Open shared links directly at their section, even with smooth scrolling enabled.
+    if (location.hash) {
+      root.style.scrollBehavior = 'auto';
+      window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+        root.style.removeProperty('scroll-behavior');
+      }), {once:true});
+    }
     function saved(key) {
       try { return localStorage.getItem(key); } catch { return null; }
     }
@@ -31,8 +38,11 @@
     root.dataset.theme = saved('favShelfSiteTheme') || (dark.matches ? 'dark' : 'light');
   </script>
   <link rel="stylesheet" href="home.css">
-  <noscript><style>.mast {position:absolute} .app,.tools,.screen,.mobile-install {display:none!important} .desktop-install {display:flex!important} .features {display:block} .views button span span {display:block!important} .views button {cursor:default}</style></noscript>
-  <script defer src="home.js"></script>
+  <noscript><style>.mast{position:absolute}.tools,.mobile-install,.library-info button,.film-toggle{display:none!important}.desktop-install{display:flex!important}</style></noscript>
+  <link rel="stylesheet" href="v2-shelf.css">
+  <link rel="stylesheet" href="v2-journey.css">
+  <script defer src="v2-shelf.js"></script>
+  <script defer src="v2-journey.js"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -78,8 +88,9 @@
   <header class="mast">
     <a href="#top" class="brand"><img src="icon-128.png" alt="" width="40" height="40">Fav Shelf<span class="zh">收藏书架</span></a>
     <nav id="navigation" data-label="主导航|Main navigation">
-      <a href="#demo"><span class="zh">互动体验</span><span class="en">Try it</span></a>
-      <a href="#features"><span class="zh">功能实拍</span><span class="en">Features</span></a>
+      <a href="#demo"><span class="zh">书架实拍</span><span class="en">Overview</span></a>
+      <a href="#collect"><span class="zh">同步整理</span><span class="en">Organize</span></a>
+      <a href="#features"><span class="zh">AI 与阅读</span><span class="en">AI & reading</span></a>
       <a href="#privacy"><span class="zh">隐私安全</span><span class="en">Privacy</span></a>
       <a href="#install"><span class="zh">安装指南</span><span class="en">Installation</span></a>
       <a href="#faq"><span class="zh">常见问题</span><span class="en">FAQ</span></a>
@@ -92,22 +103,13 @@
   </header>
   <main>
     <section class="intro" aria-labelledby="headline">
+      <div class="arrival-anchor" aria-hidden="true"></div>
+      <div class="journey-stage">
       <div class="lead">
-        <div class="orbits" aria-hidden="true">
-          <div class="tile x"><svg><use href="#x"/></svg></div>
-          <div class="tile bilibili"><svg><use href="#bilibili"/></svg></div>
-          <div class="tile youtube"><svg><use href="#youtube"/></svg></div>
-          <div class="tile rednote">小红书</div>
-          <div class="tile github"><svg><use href="#github"/></svg></div>
-          <div class="tile douyin">
-            <svg viewBox="0 0 24 24">
-              <use href="#douyin" x="-.85" y="-.75" color="#00f6ef"/>
-              <use href="#douyin" x=".85" y=".75" color="#ff0050"/>
-            </svg>
-          </div>
-        </div>
-        <h1 id="headline"><span class="zh">散落的收藏，</span><span class="en">All your saves. </span><em><span class="zh">一搜就到</span><span class="en">One search.</span></em></h1>
-        <p><span class="zh">把 7 个平台的收藏和网页放进同一个书架，<br>随时搜索，还能让 AI 帮你整理。</span><span class="en">Search saves from 7 platforms and the web in one place. Let AI help you organize them.</span></p>
+        <div class="scatter" aria-hidden="true"><div class="sample"><img src="assets/sunset.webp" alt=""><div><svg aria-hidden="true"><use href="#xiaohongshu"/></svg><span class="zh">小红书</span><span class="en">Xiaohongshu</span></div><strong><span class="zh">把海边的落日做成一组配色，附色号</span><span class="en">A sunset palette with hex codes</span></strong></div><div class="sample"><img src="assets/coast.webp" alt=""><div><svg aria-hidden="true"><use href="#douyin"/></svg><span class="zh">抖音</span><span class="en">Douyin</span></div><strong><span class="zh">画一列开往海边的电车，从线稿到上色</span><span class="en">Drawing a seaside train</span></strong></div><div class="sample"><img src="assets/game.webp" alt=""><div><svg aria-hidden="true"><use href="#x"/></svg>X · Nyxera</div><strong><span class="zh">Okay wow, this came out WAY better than I pictured it!</span><span class="en">Okay wow, this came out WAY better than I pictured it!</span></strong></div><div class="sample"><img src="assets/lucide.webp" alt=""><div><svg aria-hidden="true"><use href="#github"/></svg>GitHub</div><strong><span class="zh">lucide-icons/lucide · Open-source icons for the web</span><span class="en">lucide-icons/lucide · Open-source icons for the web</span></strong></div><i><svg aria-hidden="true"><use href="#github"/></svg></i><i><svg aria-hidden="true"><use href="#youtube"/></svg></i><i><svg aria-hidden="true"><use href="#bilibili"/></svg></i><i><svg aria-hidden="true"><use href="#x"/></svg></i></div>
+        <div class="opening-copy">
+        <h1 id="headline"><span class="zh">所有收藏</span><span class="en">All your saves.</span><em><span class="zh">一个书架</span><span class="en">One shelf.</span><svg aria-hidden="true" viewBox="0 0 310 20"><path d="M3 16 Q120 -2 306 10 Q164 5 66 18"/></svg></em></h1>
+        <p><span class="zh">把 7 个平台的收藏和网页放在一起，<br>按你关心的主题整理。</span><span class="en">Gather saves from seven platforms and the web.<br> Organize them by what matters to you.</span></p>
         <div class="actions desktop-install">
           <a class="primary" target="_blank" rel="noopener noreferrer" href="https://chromewebstore.google.com/detail/ifgiobpmdaijddjmhpdffhkhcncpjmia"><svg aria-hidden="true"><use href="#browser-logo"/></svg><span class="zh">添加到 Chrome</span><span class="en">Add to Chrome</span></a>
           <a class="secondary" target="_blank" rel="noopener noreferrer" href="https://microsoftedge.microsoft.com/addons/detail/eakagnibbiokpcngmniaanjcmcbkijba"><svg aria-hidden="true"><use href="#edge-logo"/></svg><span class="zh">添加到 Edge</span><span class="en">Add to Edge</span></a>
@@ -119,113 +121,149 @@
         <div class="assurance"><svg aria-hidden="true"><use href="#shield"/></svg><span class="zh">本地存储 · 无需注册 · 不影响原平台收藏</span><span class="en">Stored locally · No account · Originals untouched</span></div>
         <a class="offline textlink" href="#offline"><svg aria-hidden="true"><use href="#down"/></svg><span class="zh">国内离线安装</span><span class="en">Install from ZIP</span></a>
       </div>
-      <div id="demo" class="frame">
-        <section class="app" data-label="收藏书架互动演示|Interactive Fav Shelf demo">
-          <div class="toolbar">
-            <h2><span class="zh">全部收藏</span><span class="en">All saves</span><small class="count" aria-live="polite"></small></h2>
-            <div class="search">
-              <svg><use href="#search"/></svg>
-              <input type="search" id="keyword" data-label="搜索示例收藏|Search sample saves" autocomplete="off">
-              <button class="ask" data-label="体验 AI 整理示例|Try the AI sorting demo" aria-haspopup="dialog"><svg><use href="#spark"/></svg><span class="zh">问 AI</span><span class="en">Ask AI</span></button>
-            </div>
-            <button class="show-sync" aria-haspopup="dialog"><svg><use href="#switch"/></svg><span class="zh">同步预览</span><span class="en">Sync preview</span></button>
-          </div>
-          <div class="controls">
-            <div class="filters">
-              <button data-filter="all" aria-pressed="true"><span class="zh">全部</span><span class="en">All</span></button>
-              <button data-filter="star"><svg class="gold"><use href="#star"/></svg><span class="zh">星标</span><span class="en">Starred</span></button>
-              <details class="platforms">
-                <summary><span class="extra-count">+3</span><span class="zh">更多</span><span class="en">more</span></summary>
-                <div class="extra"></div>
-              </details>
-            </div>
-            <div class="layout">
-              <button id="folders" aria-controls="groups" aria-pressed="true" data-label="显示或隐藏文件夹|Show or hide folders"><svg><use href="#album"/></svg></button>
-              <button id="layout" aria-pressed="false" data-label="切换列表视图|Toggle list view"><svg><use href="#list"/></svg></button>
-              <button id="original" aria-haspopup="dialog" data-label="放大查看原始界面|View actual screenshot"><svg><use href="#expand"/></svg></button>
-            </div>
-          </div>
-          <div class="organized" hidden>
-            <span role="status"></span>
-            <button id="undoPlan"><span class="zh">撤销整理</span><span class="en">Undo</span></button>
-          </div>
-          <div class="folders" id="groups"></div>
-          <div class="results" id="matches"></div>
-          <button class="reset" hidden><span class="zh">清空搜索和筛选</span><span class="en">Clear search and filters</span></button>
-          <button class="more" aria-controls="matches"></button>
-        </section>
-        <noscript><img src="assets/shelf-en.webp" alt="Fav Shelf"></noscript>
+      </div>
+      <a class="journey-cue" href="#demo"><span class="zh">向下滚动，看看书架</span><span class="en">Scroll to explore</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></a>
+      <div id="demo" class="destination">
+        <figure class="capture all">
+        <a href="assets/v2/dark/all-en.png" data-shot="all" aria-haspopup="dialog">
+          <span class="photo"><picture><source media="(scripting: none)" srcset="assets/v2/dark/all-en.png"><img width="1440" height="950"  alt="All saves with six folders and a mix of sources" data-alt="全部收藏，六个主题文件夹和来自不同平台的收藏|All saves with six folders and a mix of sources"></picture></span>
+          <span class="caption"><span class="zh">插件实拍 · 示例收藏</span><span class="en">Product screenshot · Sample saves</span>
+            <span class="enlarge"><svg aria-hidden="true"><use href="#expand"/></svg><span class="zh">查看原图</span><span class="en">Full image</span></span>
+          </span>
+        </a>
+      </figure>
+      </div>
       </div>
     </section>
-    <dialog id="sortDemo" aria-labelledby="sortTitle">
-      <div class="bar">
-        <svg aria-hidden="true"><use href="#spark"/></svg><strong id="sortTitle"><span class="zh">AI 整理体验</span><span class="en">AI sorting demo</span></strong>
-        <button id="closeSort" autofocus data-label="关闭|Close"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+    <section id="collect" class="chapter">
+      <div class="story">
+        <small class="eyebrow"><span class="zh">同步与剪藏</span><span class="en">Sync & clip</span></small>
+        <h2><span class="zh">以前的收藏，<br>也能带过来。</span><span class="en">Bring your past saves along.</span></h2>
+        <p><span class="zh">在「同步」里连接 X、B 站、GitHub、YouTube 或 Reddit。小红书和抖音需要打开收藏页，向下浏览以加载更多内容。</span><span class="en">Follow the prompts to connect X, Bilibili, GitHub, YouTube or Reddit. For Xiaohongshu and Douyin, open your saved items and scroll to load older ones.</span></p>
+        <p><span class="zh">遇到想留下的网页，点一下扩展图标，也能收进书架。</span><span class="en">For a page you want to keep, use the extension icon to save it to the same shelf.</span></p>
       </div>
-      <div class="sort-body">
-        <p class="prompt"><span class="zh">帮我把这 8 条收藏按主题分组，打上标签。</span><span class="en">Group these 8 saves by topic and add tags.</span></p>
-        <p id="sortStatus" role="status"></p>
-        <div id="suggestions"></div>
+      <figure class="capture sync">
+        <a href="assets/v2/dark/sync-en.png" data-shot="sync" aria-haspopup="dialog">
+          <span class="photo"><picture><source media="(scripting: none)" srcset="assets/v2/dark/sync-en.png"><img width="1440" height="1280" loading="lazy" alt="Platform connections and backup options" data-alt="同步与备份面板中的平台入口和导出选项|Platform connections and backup options"></picture></span>
+          <span class="caption"><span class="zh">插件实拍 · 示例收藏</span><span class="en">Product screenshot · Sample saves</span>
+            <span class="enlarge"><svg aria-hidden="true"><use href="#expand"/></svg><span class="zh">查看原图</span><span class="en">Full image</span></span>
+          </span>
+        </a>
+      </figure>
+    </section>
+    <section id="organize" class="showcase">
+      <div class="story">
+        <small class="eyebrow"><span class="zh">跨平台文件夹</span><span class="en">Cross-platform folders</span></small>
+        <h2><span class="zh">四种来源，<em>一个文件夹。</em></span><span class="en">Four sources. <em>One folder.</em></span></h2>
+        <p><span class="zh">做海报时，打开「灵感收集」就能看到所有参考，不用挨个平台找。</span><span class="en">Designing a poster? Find all your references in “Inspiration” without switching between apps.</span></p>
       </div>
-      <div class="sort-actions">
-        <small><span class="zh">本地模拟，仅操作示例收藏</span><span class="en">Simulation · Sample saves only</span></small>
-        <button class="primary" id="applyPlan" disabled></button>
+      <div class="folder-stage">
+        <ul class="source-key">
+          <li><svg aria-hidden="true"><use href="#xiaohongshu"/></svg><span class="zh">小红书</span><span class="en">Xiaohongshu</span><strong><span class="zh">落日配色</span><span class="en">Sunset palette</span></strong></li>
+          <li><svg aria-hidden="true"><use href="#douyin"/></svg><span class="zh">抖音</span><span class="en">Douyin</span><strong><span class="zh">电车插画</span><span class="en">Train illustration</span></strong></li>
+          <li><svg aria-hidden="true"><use href="#web"/></svg><span class="zh">网页剪藏</span><span class="en">Web</span><strong><span class="zh">字体搭配指南</span><span class="en">Type pairing guide</span></strong></li>
+          <li><svg role="img" aria-label="X"><use href="#x"/></svg><strong><span class="zh">动态贺卡</span><span class="en">Animated postcard</span></strong></li>
+        </ul>
+      <figure class="capture organization">
+        <button type="button" class="film-toggle" aria-controls="organization-film">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path class="play-icon" d="M10 6.8Q10 5 11.6 6L27 15Q28.6 16 27 17L11.6 26Q10 27 10 25.2Z"/>
+            <path class="replay-icon" d="M6 14a10.2 10.2 0 1 1 2 8M6 6v8h8"/>
+          </svg>
+        </button>
+        <a href="assets/v2/dark/folder-en.png" data-shot="folder" aria-haspopup="dialog" data-label="查看文件夹原图|Full folder image">
+          <span class="photo"><picture><source media="(scripting: none)" srcset="assets/v2/dark/folder-en.png"><img width="1440" height="950" loading="lazy" alt="Four saves from different sources in Inspiration" data-alt="灵感收集文件夹里的四条跨平台收藏|Four saves from different sources in Inspiration"></picture></span>
+          <span class="caption"><span class="recording-note"><span class="zh">9 秒实录 · 示例收藏</span><span class="en">9s demo · Sample saves</span></span><span class="enlarge"><svg aria-hidden="true"><use href="#expand"/></svg><span class="zh">查看原图</span><span class="en">Full image</span></span></span>
+        </a>
+        <video id="organization-film" hidden muted playsinline controls preload="none" data-label="插件实录：把落日配色拖进灵感收集，再打开文件夹|Extension recording showing the sunset palette added to Inspiration and the folder opened"></video>
+        <span class="film-error" role="status"></span>
+      </figure>
       </div>
-    </dialog>
-    <section id="features" class="section features">
-      <span id="features-zh" class="anchor"></span>
-      <div class="feature-copy">
-        <h2><span class="zh">收藏之后，<br>还能这样用</span><span class="en">After you hit save</span></h2>
-        <div class="views">
-          <button><svg><use href="#album"/></svg>
-            <span><strong class="zh">按主题放进文件夹</strong><strong class="en">Group saves by topic</strong>
-              <span class="zh">把不同平台的内容拖进同一个文件夹。再搜作者、关键词或标签，缩小范围。</span><span class="en">Drag saves from different sites into a folder. Narrow the results by author, tag or keyword.</span></span>
-          </button>
-          <button aria-pressed="true"><svg><use href="#spark"/></svg>
-            <span><strong class="zh">让 AI 先列出整理方案</strong><strong class="en">Review an AI sorting plan</strong>
-              <span class="zh">试着问「把这 8 条收藏分组打标签」。先看分组，确认后再整理，分错了还能撤销。</span><span class="en">Ask AI to group and tag your saves. Review the proposed folders before applying changes, or undo them later.</span></span>
-          </button>
-          <button><svg><use href="#read"/></svg>
-            <span><strong class="zh">读原文，对照翻译和摘要</strong><strong class="en">Translate and summarize</strong>
-              <span class="zh">打开一条收藏，在原文和译文间切换。把有用的摘要存进备注，下次接着看。</span><span class="en">Switch between the original and a translation. Save an AI summary as a note for next time.</span></span>
-          </button>
-          <button><svg><use href="#switch"/></svg>
-            <span><strong class="zh">同步收藏，导出备份</strong><strong class="en">Sync and back up</strong>
-              <span class="zh">按需开启 X、GitHub、YouTube、Reddit、B 站、小红书和抖音。用 JSON 备份，或导出 Markdown 到本地。</span><span class="en">Choose X, GitHub, YouTube, Reddit, Bilibili, Xiaohongshu or Douyin. Export JSON backups or local Markdown files.</span></span>
-          </button>
-        </div>
+    </section>
+    <section id="features" class="chapter assistant">
+      <div class="story">
+        <small class="eyebrow"><span class="zh">问 AI · 可选</span><span class="en">Ask AI · Optional</span></small>
+        <h2><span class="zh">收藏太多，<br>从哪儿开始整理？</span><span class="en">Too many saves to sort?</span></h2>
+        <p><span class="zh">可以问一句「帮我把设计相关的收藏按主题分组」。AI 可以列出文件夹和标签建议。你可以取消，也可以确认后应用。</span><span class="en">Ask “Can you group my design references by topic?” Review the proposed folders and tags before you apply them.</span></p>
+        <p><span class="zh">也可以针对收藏提问，沿着回答里的引用回到原来的内容。使用前需要配置模型。</span><span class="en">Ask questions about your saves and follow the citations back to the source. Connect a model to get started.</span></p>
       </div>
-      <button class="screen" aria-haspopup="dialog" data-label="放大产品实拍|Enlarge screenshot">
-        <img class="backdrop" loading="lazy" alt="">
-        <span class="focus"><img loading="lazy" alt=""></span>
-        <span><svg><use href="#expand"/></svg></span>
-      </button>
+      <figure class="capture ai">
+        <a href="assets/v2/dark/ai-en.png" data-shot="ai" aria-haspopup="dialog">
+          <span class="photo"><picture><source media="(scripting: none)" srcset="assets/v2/dark/ai-en.png"><img width="1440" height="950" loading="lazy" alt="Ask AI sidebar before connecting a model" data-alt="问 AI 侧栏，首次使用时配置模型|Ask AI sidebar before connecting a model"></picture></span>
+          <span class="caption"><span class="zh">插件实拍 · 示例收藏</span><span class="en">Product screenshot · Sample saves</span>
+            <span class="enlarge"><svg aria-hidden="true"><use href="#expand"/></svg><span class="zh">查看原图</span><span class="en">Full image</span></span>
+          </span>
+        </a>
+      </figure>
+    </section>
+    <section id="reading" class="showcase reading">
+      <div class="story">
+        <small class="eyebrow"><span class="zh">阅读与笔记</span><span class="en">Reading & notes</span></small>
+        <h2><span class="zh">那张落日，为什么好看？</span><span class="en">What made that sunset work?</span></h2>
+        <p><span class="zh">再打开「灵感收集」里的落日配色，把这条用色技巧存进备注。</span><span class="en">Revisit the sunset palette in Inspiration and save this tip to your notes.</span></p>
+        <div class="sunset-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <blockquote><span class="zh">“把浅金黄留给地平线和水面的几道反光，画面就有了焦点。”</span><span class="en">“Use a narrow band of yellow at the horizon and repeat it in the reflections.”</span></blockquote>
+        <small class="excerpt"><span class="zh">摘自示例摘要</span><span class="en">From the sample summary</span></small>
+      </div>
+      <figure class="capture detail-summary-example">
+        <a href="assets/v2/dark/detail-summary-example-en.png" data-shot="detail-summary-example" aria-haspopup="dialog">
+          <span class="photo"><picture><source media="(scripting: none)" srcset="assets/v2/dark/detail-summary-example-en.png"><img width="1440" height="950" loading="lazy" alt="Sunset palette with a sample AI summary" data-alt="落日配色详情，右侧为示例摘要|Sunset palette with a sample AI summary"></picture></span>
+          <span class="caption"><span class="zh">插件实拍 · 示例摘要</span><span class="en">Product screenshot · Sample summary</span>
+            <span class="enlarge"><svg aria-hidden="true"><use href="#expand"/></svg><span class="zh">查看原图</span><span class="en">Full image</span></span>
+          </span>
+        </a>
+      </figure>
+      <p class="reading-tools"><span class="zh">配置模型后，可以生成 AI 摘要，一键存入备注。阅读外文时可以翻译正文，打开 GitHub 仓库收藏还能查看 README。</span><span class="en">Connect a model to generate summaries and copy them to your notes. You can also translate articles or read the README of a saved GitHub repository.</span></p>
     </section>
     <section class="privacy" id="privacy" aria-labelledby="privacyTitle">
       <span id="privacy-zh" class="anchor"></span>
       <svg aria-hidden="true"><use href="#shield"/></svg>
-      <h2 id="privacyTitle"><span class="zh">你的收藏，保存在本地</span><span class="en">Your library stays on your device</span></h2>
-      <p><span class="zh">不用注册 Fav Shelf 账号。收藏和笔记保存在浏览器中，开发者不收集你的收藏或登录凭证。同步时，浏览器直接连接对应平台。网页剪藏只在你点击时读取当前页。</span><span class="en">No Fav Shelf account needed. Your browser stores your bookmarks and notes. We don’t collect your saves or credentials. Sync connects directly to each platform. The clipper reads the current page only when you ask.</span></p>
-      <p><span class="zh">AI 默认关闭。开启后，相关内容会发往你选择的模型服务或本机 Ollama。</span><span class="en">AI is off by default. If enabled, relevant content goes to your chosen provider or local Ollama instance.</span></p>
-      <a class="textlink" href="privacy.html"><span class="zh">阅读隐私政策</span><span class="en">Read the privacy policy</span><svg><use href="#arrow"/></svg></a>
+      <h2 id="privacyTitle"><span class="zh">你的书架，<em>保存在本地。</em></span><span class="en">Your library <em>lives on your device.</em></span></h2>
+      <p class="privacy-intro"><span class="zh">收藏和备注存在当前浏览器里。使用书架无需注册。</span><span class="en">Your browser stores your saves and notes. No Fav Shelf account required.</span></p>
+      <div class="library-info">
+        <div>
+          <h3><svg aria-hidden="true"><use href="#web"/></svg><span class="zh">同步会改动原收藏吗？</span><span class="en">What happens to originals?</span></h3>
+          <p><span class="zh">浏览器直连原平台同步收藏，从源站加载封面。</span><span class="en">Your browser reads saves directly from each platform and loads covers from their original hosts.</span></p>
+          <p><span class="zh">在书架里整理或移除收藏，<strong>原平台的收藏不变。</strong></span><span class="en">Organizing or removing a save here <strong>leaves the original untouched.</strong></span></p>
+          <a class="inline" href="#collect"><span class="zh">查看同步方式</span><span class="en">See how sync works</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#spark"/></svg><span class="zh">AI 会收到什么？</span><span class="en">What goes to AI?</span></h3>
+          <p><span class="zh"><strong>AI 默认关闭。</strong>使用远程 AI 时，相关文字、备注等会按需发给你选的服务商。开启视觉分析后，还会发送支持分析的封面。</span><span class="en"><strong>AI is off by default.</strong> Enabled features send relevant text, including notes when needed, to your chosen provider. Visual analysis also sends supported covers.</span></p>
+          <p><span class="zh">也可以用 Ollama 在本机处理。</span><span class="en">You can also run Ollama locally.</span></p>
+          <a class="inline policy" href="privacy.html?from=journey"><span class="zh">阅读隐私政策</span><span class="en">Read the privacy policy</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div id="backup">
+          <h3><svg aria-hidden="true"><use href="#down"/></svg><span class="zh">换电脑怎么迁移？</span><span class="en">Switching computers?</span></h3>
+          <p><span class="zh"><strong>卸载前先备份。</strong>在「同步与备份」中导出 JSON。新电脑装好扩展后，导入该文件，预览后确认合并。</span><span class="en"><strong>Back up before uninstalling.</strong> Export JSON in Sync &amp; Backup. Install Fav Shelf on the new computer, import the file and review it before merging.</span></p>
+          <p><span class="zh">用 Obsidian 阅读时，可导出 Markdown 或同步到本地目录。</span><span class="en">For Obsidian, export Markdown or sync to a local folder.</span></p>
+          <button class="inline" data-shot="sync" data-focus="backup" aria-haspopup="dialog"><span class="zh">查看备份选项</span><span class="en">View backup options</span><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+      </div>
     </section>
 
     <section class="install section" id="install" aria-labelledby="installTitle">
       <span id="install-zh" class="anchor"></span>
+      <div class="install-sky">
+      <img src="icon-128.png" width="56" height="56" alt="" loading="lazy">
       <h2 id="installTitle"><span class="zh">在电脑上安装收藏书架</span><span class="en">Install Fav Shelf on desktop</span></h2>
       <div class="actions desktop-install">
           <a class="primary" target="_blank" rel="noopener noreferrer" href="https://chromewebstore.google.com/detail/ifgiobpmdaijddjmhpdffhkhcncpjmia"><svg aria-hidden="true"><use href="#browser-logo"/></svg><span class="zh">添加到 Chrome</span><span class="en">Add to Chrome</span></a>
           <a class="secondary" target="_blank" rel="noopener noreferrer" href="https://microsoftedge.microsoft.com/addons/detail/eakagnibbiokpcngmniaanjcmcbkijba"><svg aria-hidden="true"><use href="#edge-logo"/></svg><span class="zh">添加到 Edge</span><span class="en">Add to Edge</span></a>
       </div>
+      <p class="first-save desktop-install"><span class="zh">安装后，在工具栏固定「收藏书架」，点扩展图标就能保存当前网页。</span><span class="en">After installing, pin Fav Shelf to your toolbar. Click its icon to save the page you’re on.</span></p>
       <div class="mobile-install handoff">
         <p><span class="zh">复制链接，在电脑上的 Chrome 或 Edge 中打开。</span><span class="en">Copy the link and open it in Chrome or Edge on your computer.</span></p>
         <button class="primary copy-site"><svg aria-hidden="true"><use href="#copy"/></svg><span class="zh">复制官网链接</span><span class="en">Copy site link</span></button>
       </div>
-      <h3 id="offline"><span class="zh">商店打不开？用 ZIP 离线安装</span><span class="en">Can’t reach the store? Install from ZIP</span></h3>
+      </div>
+      <details id="offline">
+        <summary><svg aria-hidden="true"><use href="#down"/></svg><span class="zh">商店打不开？用 ZIP 离线安装</span><span class="en">Can’t reach the store? Install from ZIP</span></summary>
+        <div class="offline-guide">
       <div class="downloads">
         <div>
           <a href="https://wwbfo.lanzouq.com/b01jtmr6ne" class="primary" target="_blank" rel="noopener noreferrer"><svg><use href="#down"/></svg><span class="zh">蓝奏云下载 ZIP</span><span class="en">Download ZIP</span></a>
-          <span class="meta">v1.0.1 · 916 KB</span>
+          <span class="meta">v1.0.1 · 916.2 KB</span>
         </div>
         <div class="access">
           <span class="zh">提取码</span><span class="en">Access code</span>
@@ -233,6 +271,7 @@
           <button data-copy="6nl7"><svg><use href="#copy"/></svg><span class="zh">复制</span><span class="en">Copy</span></button>
         </div>
       </div>
+      <p class="package-name"><span class="zh">输入提取码后，选择</span><span class="en">Enter the access code and select</span> <code>fav-shelf-v1.0.1.zip</code></p>
       <ol class="steps">
         <li>
           <div class="drawing">
@@ -258,21 +297,27 @@
           <p><span class="zh">点「加载已解压的扩展程序」，选择刚才的文件夹。在工具栏固定 Fav Shelf，在弹窗中保存当前网页。</span><span class="en">Click Load unpacked and choose the folder. Pin Fav Shelf to your toolbar and use the toolbar popup to save a page.</span></p>
         </li>
       </ol>
+        </div>
+      </details>
+      <a class="inline update-help" href="#offline-update"><span class="zh">已经用 ZIP 安装？查看更新步骤</span><span class="en">Installed from ZIP? See how to update</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
     <section class="faq section" id="faq" aria-labelledby="faqTitle">
       <h2 id="faqTitle"><span class="zh">常见问题</span><span class="en">Frequently asked questions</span></h2>
+      <h3><span class="zh">开始使用</span><span class="en">Getting started</span></h3>
       <details><summary><span class="zh">收藏书架免费吗？</span><span class="en">Is Fav Shelf free?</span></summary><p><span class="zh">收藏、搜索、整理和本地备份都可以免费使用，无需注册。使用第三方 AI 服务时，服务商可能会收费。</span><span class="en">Saving, searching, organizing and local backups are free, with no account required. Third-party AI providers may charge for usage.</span></p></details>
       <details><summary><span class="zh">之前收藏的内容也能同步吗？</span><span class="en">Can I bring in older saves?</span></summary><p><span class="zh">可以。在「同步」里开启需要的平台。不同平台可读取的历史范围不同，小红书和抖音等来源可能需要你打开收藏页并向下浏览。普通网页由你手动剪藏。</span><span class="en">Yes. Enable a source in Sync. Available history varies by platform. For sites such as Xiaohongshu and Douyin, open your saved items and scroll to load more. Clip individual web pages manually.</span></p></details>
       <details><summary><span class="zh">从书架移除收藏，会影响原平台吗？</span><span class="en">Will removing a save affect the original?</span></summary><p><span class="zh">不会。平台同步是只读的。你在书架里移除收藏、分组或添加标签，都不会改动原平台的收藏。</span><span class="en">No. Sync is read-only. Removing, grouping or tagging items in Fav Shelf leaves your original saves untouched.</span></p></details>
+      <h3><span class="zh">账号、AI 与数据</span><span class="en">Accounts, AI &amp; data</span></h3>
+      <details><summary><span class="zh">同步时会读取我的密码吗？</span><span class="en">Does sync read my passwords?</span></summary><p><span class="zh">不需要向收藏书架提供平台密码。部分平台会使用你在浏览器中已有的登录状态来读取收藏。登录凭证不会发送给开发者。</span><span class="en">You never need to give Fav Shelf a platform password. Some sources use your existing browser session to retrieve saves. Session credentials are never sent to the developer.</span></p></details>
       <details><summary><span class="zh">使用 AI 需要 API 密钥吗？</span><span class="en">Do I need an API key for AI?</span></summary><p><span class="zh">AI 默认关闭。使用云端模型时，请配置服务地址和自己的 API 密钥，相关内容会发送给该服务商。也可以连接电脑上的 Ollama，使用本地模型。</span><span class="en">AI is off by default. To use a remote model, configure its endpoint and your API key. Relevant content is sent to that provider. You can also connect to a local model with Ollama.</span></p></details>
       <details><summary><span class="zh">换电脑时，怎么迁移收藏和笔记？</span><span class="en">How do I move my library to another computer?</span></summary><p><span class="zh">数据保存在当前浏览器中。先从「同步与备份」导出 JSON，再在新电脑的扩展里导入。卸载扩展或清除浏览器数据前，也请先备份。</span><span class="en">Your library lives in your browser. Export JSON from Sync & Backup, then import it in the extension on your new computer. Back up before uninstalling or clearing browser data.</span></p></details>
-      <details><summary><span class="zh">同步时会读取我的密码吗？</span><span class="en">Does sync read my passwords?</span></summary><p><span class="zh">不需要向收藏书架提供平台密码。部分平台会使用你在浏览器中已有的登录状态来读取收藏。登录凭证不会发送给开发者。</span><span class="en">You never need to give Fav Shelf a platform password. Some sources use your existing browser session to retrieve saves. Session credentials are never sent to the developer.</span></p></details>
-      <details>
+      <h3><span class="zh">离线安装与更新</span><span class="en">Offline installation &amp; updates</span></h3>
+      <details id="offline-update">
         <summary><span class="zh">如何更新离线版？</span><span class="en">How do I update an offline installation?</span></summary>
         <p><span class="zh">先导出 JSON 备份。将新版 ZIP 解压到原来的文件夹，覆盖旧文件，再到扩展管理页点「重新加载」。不要先卸载扩展，卸载可能清除本地数据。</span><span class="en">Export a JSON backup first. Extract the new ZIP into the original folder, replace the old files and click Reload on the extensions page. Uninstalling can erase local data.</span></p>
       </details>
       <details>
-        <summary><span class="zh">为什么提供 ZIP 离线包？</span><span class="en">Why a ZIP file?</span></summary>
+        <summary><span class="zh">什么时候需要 ZIP 离线包？</span><span class="en">When should I use the ZIP file?</span></summary>
         <p><span class="zh">如果无法访问商店，可以用浏览器的「加载已解压的扩展程序」功能安装 ZIP 里的文件。只从信任的来源获取扩展，并检查它请求的权限。</span><span class="en">If the store is unavailable, use Load unpacked to install the extracted files. Only install extensions from sources you trust and review the permissions they request.</span></p>
       </details>
     </section>

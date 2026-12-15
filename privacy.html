@@ -362,6 +362,12 @@
         root.lang = lang === 'zh' ? 'zh-CN' : 'en';
         langToggle.textContent = lang === 'zh' ? 'EN' : '中文';
         document.title = lang === 'zh' ? '隐私政策 — Fav Shelf 收藏书架' : 'Privacy Policy — Fav Shelf';
+        if (new URLSearchParams(location.search).get('from') === 'journey') {
+          document.querySelectorAll('header a').forEach(link => {
+            link.href = 'index.html?lang=' + lang + '#privacy';
+            if (link.classList.contains('pill-btn')) link.textContent = lang === 'zh' ? '返回官网' : 'Home';
+          });
+        }
         safeSet('favShelfSiteLang', lang);
       }
 
