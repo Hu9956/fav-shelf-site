@@ -221,7 +221,7 @@
       <!-- ENGLISH -->
       <div data-lang-block="en">
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective Date: December 4, 2026 &middot; Developer: xiaohu &middot; Contact: <a href="mailto:firlefynalica@gmail.com">firlefynalica@gmail.com</a></p>
+        <p class="meta">Effective Date: December 31, 2026 &middot; Developer: xiaohu &middot; Contact: <a href="mailto:firlefynalica@gmail.com">firlefynalica@gmail.com</a></p>
 
         <div class="summary-box">
           <strong>Summary:</strong> Fav Shelf stores your library on your device. Platform sync and cover loading connect directly to the original services. AI is off by default. If you choose a remote AI provider, enabled AI features send the data they need directly to that provider.
@@ -251,7 +251,9 @@
           <li><strong>Semantic Index</strong> sends text excerpts and metadata from non-hidden bookmarks, including notes and highlights, to the configured embedding endpoint when you build the index. The resulting index is stored locally. Semantic search can send your search query to the same endpoint.</li>
           <li><strong>Auto-Translate</strong> sends the text of a foreign-language item when you open it with Auto-Translate enabled. You can also request translation manually.</li>
         </ul>
-        <p>Optional AI organization and Smart Collection features send the requested prompt and relevant bookmark, folder, tag, or domain information needed for the action. With local Ollama (<code>http://localhost</code> or <code>http://127.0.0.1</code>), Fav Shelf sends AI requests only to your own machine. Cloud Pro is disabled in v1.0.0.</p>
+        <p>Optional AI organization and Smart Collection features send the requested prompt and relevant bookmark, folder, tag, or domain information needed for the action. With local Ollama (<code>http://localhost</code> or <code>http://127.0.0.1</code>), Fav Shelf sends AI requests only to your own machine. Cloud Pro is disabled in v1.1.0.</p>
+        <p>When a Bilibili video has no subtitle track, Illustrated Notes transcribes its audio on your device. The audio is not uploaded. The speech model is downloaded on first use from ModelScope (<code>modelscope.cn</code>), or Hugging Face if that fails; those hosts receive an ordinary file request, including your IP address, and none of your library data. The resulting text is then sent to your configured AI provider, just like platform subtitles.</p>
+        <p>Video screenshots and audio transcription on Bilibili need your permission for <code>www.bilibili.com</code>, which the extension asks for when you first use them. With it, Fav Shelf reads the video's audio and frames through a Bilibili tab, opening a muted one if needed. Your browser sends your Bilibili session with those requests; Fav Shelf does not read or store it.</p>
 
         <h2>5. Optional Local Folder / Obsidian Sync</h2>
         <p>If you choose to export or sync bookmarks to a local folder (such as an Obsidian Vault) via the browser's File System Access API, Fav Shelf writes Markdown files, cached cover images, and JSON backups solely to the local directory you explicitly pick.</p>
@@ -275,7 +277,7 @@
       <!-- CHINESE -->
       <div data-lang-block="zh">
         <h1>隐私政策</h1>
-        <p class="meta">生效日期：2026 年 12 月 4 日 &middot; 开发者：xiaohu &middot; 联系邮箱：<a href="mailto:firlefynalica@gmail.com">firlefynalica@gmail.com</a></p>
+        <p class="meta">生效日期：2026 年 12 月 31 日 &middot; 开发者：xiaohu &middot; 联系邮箱：<a href="mailto:firlefynalica@gmail.com">firlefynalica@gmail.com</a></p>
 
         <div class="summary-box">
           <strong>摘要：</strong>Fav Shelf 将收藏库保存在你的设备上，直接连接原平台同步收藏、从图片源站加载封面。AI 默认关闭。若你选择远程 AI 服务，已启用的 AI 功能会把所需数据直接发送给该服务。
@@ -305,7 +307,9 @@
           <li><strong>语义索引</strong>在建索引时将未隐藏收藏的文本摘录和元数据（含备注和高亮）发送给你配置的向量接口。索引保存在本机。语义搜索也可能将搜索词发给同一接口。</li>
           <li><strong>自动翻译</strong>开启后，在打开外语条目时发送条目文本进行翻译。你也可以手动发起翻译。</li>
         </ul>
-        <p>可选的 AI 整理与智能集合功能会发送你发起的提示词，以及操作所需的收藏、文件夹、标签或域名信息。使用本机 Ollama（<code>http://localhost</code> 或 <code>http://127.0.0.1</code>）时，Fav Shelf 仅向本机发出 AI 请求。v1.0.0 已禁用 Cloud Pro。</p>
+        <p>可选的 AI 整理与智能集合功能会发送你发起的提示词，以及操作所需的收藏、文件夹、标签或域名信息。使用本机 Ollama（<code>http://localhost</code> 或 <code>http://127.0.0.1</code>）时，Fav Shelf 仅向本机发出 AI 请求。v1.1.0 已禁用 Cloud Pro。</p>
+        <p>B 站视频没有字幕时，图文笔记会在你的设备上把视频声音转成文字，声音不会上传。语音模型在首次使用时从 ModelScope（<code>modelscope.cn</code>）下载，失败时改用 Hugging Face；这两个站点只会收到普通的文件下载请求（包括你的 IP 地址），不会收到任何收藏数据。转出的文字和平台字幕一样，发给你配置的 AI 服务。</p>
+        <p>B 站的视频截图和听声音转文字需要你授权访问 <code>www.bilibili.com</code>，首次使用时扩展会向你请求。授权后，Fav Shelf 通过 B 站视频标签页读取该视频的声音和画面，没有打开时会新开一个静音标签页。这些请求由浏览器带上你的 B 站登录状态，Fav Shelf 不读取也不保存它。</p>
 
         <h2>5. 可选本地文件夹 / Obsidian 同步</h2>
         <p>当你通过浏览器文件系统接口（File System Access API）将收藏导出或同步至本地目录（如 Obsidian 仓库）时，Fav Shelf 仅向你明确选定的本地文件夹写入 Markdown 文件、封面图片与 JSON 备份。</p>
