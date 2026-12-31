@@ -221,14 +221,14 @@
       <!-- ENGLISH -->
       <div data-lang-block="en">
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective Date: December 31, 2026 &middot; Developer: xiaohu &middot; Contact: <a href="mailto:firlefynalica@gmail.com">firlefynalica@gmail.com</a></p>
+        <p class="meta">Effective Date: January 1, 2027 &middot; Developer: xiaohu &middot; Contact: <a href="mailto:firlefynalica@gmail.com">firlefynalica@gmail.com</a></p>
 
         <div class="summary-box">
-          <strong>Summary:</strong> Fav Shelf stores your library on your device. Platform sync and cover loading connect directly to the original services. AI is off by default. If you choose a remote AI provider, enabled AI features send the data they need directly to that provider.
+          <strong>Summary:</strong> Fav Shelf stores your library on your device. Platform sync and cover loading connect directly to the original services. AI is off by default. If you choose a remote AI provider, enabled AI features send the data they need directly to that provider. If you use Sync to Phone, an encrypted copy of your library passes briefly through our relay on Cloudflare.
         </div>
 
         <h2>1. On-Device Data</h2>
-        <p>Fav Shelf processes and stores your library on your device. This includes saved URLs, clipped webpage text and highlights, notes, tags, folders, reading status, sync state, account identifiers, and any local AI index or cached results. Account IDs and available display names help verify ownership and avoid mixing saves when accounts change. Data is stored in local IndexedDB and <code>chrome.storage.local</code>. The developer runs no backend that receives or hosts your library.</p>
+        <p>Fav Shelf processes and stores your library on your device. This includes saved URLs, clipped webpage text and highlights, notes, tags, folders, reading status, sync state, account identifiers, and any local AI index or cached results. Account IDs and available display names help verify ownership and avoid mixing saves when accounts change. Data is stored in local IndexedDB and <code>chrome.storage.local</code>. Unless you use Sync to Phone (below), no developer server receives or hosts your library.</p>
         <p>Uncached cover images load directly from their source hosts. Compressed cover thumbnails are cached locally in IndexedDB.</p>
 
         <h2>2. Platform Sync, Session Credentials &amp; Passive Capture</h2>
@@ -258,8 +258,12 @@
         <h2>5. Optional Local Folder / Obsidian Sync</h2>
         <p>If you choose to export or sync bookmarks to a local folder (such as an Obsidian Vault) via the browser's File System Access API, Fav Shelf writes Markdown files, cached cover images, and JSON backups solely to the local directory you explicitly pick.</p>
 
+        <h2>Optional Sync to Phone</h2>
+        <p>Sync to Phone runs only when you start it. Fav Shelf encrypts your saved items (including notes, highlights, tags and stored AI results), folders and cover thumbnails on your computer with AES-256-GCM, then uploads the encrypted package to a relay we run on Cloudflare. The key travels in the QR code or sync link, after the <code>#</code> sign, and is not sent to the relay, so neither we nor Cloudflare can read your library. The relay keeps the package in memory for at most 5 minutes and deletes it as soon as it is picked up. An encrypted "received" confirmation from your phone is kept for at most 1 hour.</p>
+        <p>Cloudflare processes connection data such as your IP address, request time and data size. The relay holds IP addresses in memory for a few minutes to limit abuse. On your phone, the library is stored in the browser and is protected by your phone's screen lock. Anyone who gets your QR code or sync link while it is valid can open your library, so do not share it.</p>
+
         <h2>6. No Analytics, Ads, or Data Sales</h2>
-        <p>Fav Shelf includes no analytics, ad trackers, or telemetry. The developer does not receive, sell, or rent your data. Direct requests to official platforms, source hosts, and your optional AI provider are described above.</p>
+        <p>Fav Shelf includes no analytics, ad trackers, or telemetry. The developer cannot read, and does not sell or rent, your data. Direct requests to official platforms, source hosts, your optional AI provider and the Sync to Phone relay are described above.</p>
 
         <h2>7. Chrome Web Store Limited Use Compliance</h2>
         <p>Fav Shelf's use and transfer of information received from Google APIs and browser APIs adheres strictly to the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq" target="_blank" rel="noopener noreferrer">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
@@ -277,14 +281,14 @@
       <!-- CHINESE -->
       <div data-lang-block="zh">
         <h1>隐私政策</h1>
-        <p class="meta">生效日期：2026 年 12 月 31 日 &middot; 开发者：xiaohu &middot; 联系邮箱：<a href="mailto:firlefynalica@gmail.com">firlefynalica@gmail.com</a></p>
+        <p class="meta">生效日期：2027 年 1 月 1 日 &middot; 开发者：xiaohu &middot; 联系邮箱：<a href="mailto:firlefynalica@gmail.com">firlefynalica@gmail.com</a></p>
 
         <div class="summary-box">
-          <strong>摘要：</strong>Fav Shelf 将收藏库保存在你的设备上，直接连接原平台同步收藏、从图片源站加载封面。AI 默认关闭。若你选择远程 AI 服务，已启用的 AI 功能会把所需数据直接发送给该服务。
+          <strong>摘要：</strong>Fav Shelf 将收藏库保存在你的设备上，直接连接原平台同步收藏、从图片源站加载封面。AI 默认关闭。若你选择远程 AI 服务，已启用的 AI 功能会把所需数据直接发送给该服务。若你使用“同步到手机”，收藏库的加密副本会短暂经过我们部署在 Cloudflare 上的中转服务。
         </div>
 
         <h2>1. 本机数据处理与存储</h2>
-        <p>Fav Shelf 在你的设备上处理和保存收藏库，包括收藏网址、网页剪藏正文与高亮、备注、标签、文件夹、阅读状态、同步进度、平台账号标识、本地 AI 索引和缓存结果。平台账号 ID 和可用的显示名称用于确认收藏归属，避免切换账号时混入其他账号的收藏。数据存放在本机 <code>IndexedDB</code> 和 <code>chrome.storage.local</code>。开发者没有接收或托管你收藏库的后端。</p>
+        <p>Fav Shelf 在你的设备上处理和保存收藏库，包括收藏网址、网页剪藏正文与高亮、备注、标签、文件夹、阅读状态、同步进度、平台账号标识、本地 AI 索引和缓存结果。平台账号 ID 和可用的显示名称用于确认收藏归属，避免切换账号时混入其他账号的收藏。数据存放在本机 <code>IndexedDB</code> 和 <code>chrome.storage.local</code>。除下文的“同步到手机”外，没有任何开发者服务器接收或保存你的收藏库。</p>
         <p>未缓存的封面直接从图片源站加载，压缩后的封面缩略图缓存在本机 IndexedDB。</p>
 
         <h2>2. 平台同步、登录凭证与被动捕获</h2>
@@ -314,8 +318,12 @@
         <h2>5. 可选本地文件夹 / Obsidian 同步</h2>
         <p>当你通过浏览器文件系统接口（File System Access API）将收藏导出或同步至本地目录（如 Obsidian 仓库）时，Fav Shelf 仅向你明确选定的本地文件夹写入 Markdown 文件、封面图片与 JSON 备份。</p>
 
+        <h2>可选的同步到手机</h2>
+        <p>只有你主动发起时才会同步。Fav Shelf 先在电脑上用 AES-256-GCM 加密收藏（含备注、高亮、标签和已保存的 AI 结果）、文件夹和封面缩略图，再把密文上传到我们部署在 Cloudflare 上的中转服务。密钥放在二维码或同步链接的 <code>#</code> 后面，不会发给中转服务，所以我们和 Cloudflare 都读不到内容。密文只存在内存里，最多 5 分钟，手机取走后立即删除。手机回传的加密“已收到”确认最多保存 1 小时。</p>
+        <p>Cloudflare 会处理 IP 地址、访问时间和数据大小等连接信息。中转服务会在内存中保留 IP 地址几分钟，用于限制滥用。手机上的收藏保存在浏览器里，依靠手机锁屏保护。在有效期内拿到二维码或同步链接的人能打开你的收藏，请不要转发。</p>
+
         <h2>6. 无统计追踪、广告或数据出售</h2>
-        <p>Fav Shelf 不包含统计分析、广告追踪或遥测上报。开发者不接收、出售或出租你的数据。扩展直连官方平台、图片源站和你自选 AI 服务的情况如上所述。</p>
+        <p>Fav Shelf 不包含统计分析、广告追踪或遥测上报。开发者读不到你的数据，也不出售或出租。扩展直连官方平台、图片源站、你自选的 AI 服务和手机同步中转服务的情况如上所述。</p>
 
         <h2>7. Chrome 应用商店有限使用合规承诺</h2>
         <p>Fav Shelf 对浏览器 API 与相关数据的使用严格遵守 Chrome Web Store 用户数据政策（Chrome Web Store User Data Policy），包括其中的有限使用（Limited Use）要求。</p>
